@@ -1,0 +1,351 @@
+# `worlds.<world>.combat`
+
+Everything PvP: reach, timing, knockback, sprint and projectiles.
+
+40 options. Part of the [configuration reference](Configuration).
+
+*Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
+
+Subsections: `knockback`
+
+
+### `combat.invulnerabilityTicks`
+
+`integer` · default `-1`
+
+How many ticks a player stays invulnerable after taking a hit. Vanilla is 20 (half
+a second) and it is what caps the hit rate of 1.8 combat: the counter also gates the
+half-window in which a stronger hit still lands, so lowering it lets combos connect
+faster and raises effective DPS, closer to 1.7 PvP. Players only - mobs keep vanilla
+timing. Retune your knockback settings alongside it, since hits land more often.
+-1 keeps whatever vanilla set. Default: -1 (vanilla behaviour)
+
+
+### `combat.maxHitRewindTicks`
+
+`integer` · default `0`
+
+Compensate for attacker latency when validating attack reach. The target's
+current position is checked first, exactly as vanilla does; only when that fails
+is the target's recent position history also tested, going back at most this many
+ticks and never further than the attacker's own ping. It can therefore only admit
+hits vanilla would reject, never reject one vanilla accepts. This deliberately
+loosens hit validation, so keep the window tight - 5 ticks covers 250ms of
+latency. Only players are rewound. 0 disables it. Default: 0 (vanilla behaviour)
+
+
+### `combat.attackReachSquared`
+
+`decimal` · default `36.0`
+
+Maximum SQUARED distance at which an attack packet on an entity is accepted.
+36.0 = 6 blocks, the vanilla with-line-of-sight cap. This is the server-side
+acceptance test only - it does not extend how far the client can aim.
+
+
+### `combat.attackReachWithoutLosSquared`
+
+`decimal` · default `36.0`
+
+The cap used instead when the attacker has NO line of sight to the target.
+Vanilla uses 9.0 (3 blocks); PandaSpigot's GH-244 hit-registration fix removed the
+nerf because the single vanilla ray voids real hits, and the default here keeps
+that: equal caps, in which case no line-of-sight ray is traced at all. Lower it
+below attackReachSquared to re-enable the nerf - 9.0 for vanilla, or a softer
+12.75 as some PvP forks ship - ideally together with threeRayLineOfSight so the
+nerf only hits genuinely obstructed attacks.
+
+
+### `combat.threeRayLineOfSight`
+
+`boolean` · default `false`
+
+When the no-line-of-sight nerf is active, test sight with three rays (head, 2/3
+and 1/3 of the target's height, any clear ray passes) instead of vanilla's single
+eye-to-eye ray, which a fence or slab edge clips while the target is plainly
+visible. No effect while the reach caps are equal. Default: false
+
+
+### `combat.sprintResetOnHit`
+
+`boolean` · default `true`
+
+Whether landing a hit while sprinting resets the sprint, as in vanilla. That
+reset is what makes w-tapping a skill: sprint knockback has to be re-earned before
+every hit. Setting this to false lets players keep sprinting through their hits,
+which raises sustained knockback a lot - test it before using it in production.
+Default: true (vanilla behaviour)
+
+
+### `combat.desyncFreeSprintReset`
+
+`boolean` · default `false`
+
+Changes HOW sprintResetOnHit resets the sprint. Vanilla's reset
+(setSprinting(false)) also rewrites the sprint bit the client sees, which is what
+causes the familiar sprint flicker and speed hiccup after every hit. With this on,
+a hit disarms only the server-side sprint-hit bonus: the next hit gets no sprint
+knockback until the attacker w-taps (the client's stop+start sprint re-arms it),
+but the client's sprint state, particles and speed are never touched. W-tapping
+stays a skill; the desync goes away. Kohi-lineage servers ship this behaviour.
+Only meaningful while sprintResetOnHit is true. Default: false (vanilla behaviour)
+
+
+### `combat.suppressSprintEchoes`
+
+`boolean` · default `false`
+
+Stop echoing a player's own sprint state back at them. The client resets its own
+sprint on every landed knockback hit and reports the stop+start to the server, and
+the server echoes both back as metadata and movement-speed attribute packets. At
+ping above w-tap speed the echo of the stop lands after the client already
+re-sprinted, flipping its sprint off for a moment - the half of the sprint flicker
+that desyncFreeSprintReset alone does not remove (that option only stops the
+server-originated reset; this one stops the reflection of the client's own).
+With this on, self-directed sprint updates that merely confirm what the client
+itself reported are dropped; anything else - a plugin forcing sprint state, a
+cancelled toggle-sprint event, a real speed change from a potion - still goes
+through. Other players always see the normal packets. Works with or without
+desyncFreeSprintReset; combine both for the full fix.
+Default: false (vanilla behaviour)
+
+
+### `combat.flushKnockbackImmediately`
+
+`boolean` · default `false`
+
+Flush the victim's connection the moment their knockback velocity packet is
+written, instead of leaving it for the end-of-tick consolidated flush. The packet
+reaches the client up to a full tick's processing earlier, which is the honest
+version of what PvP forks sell as "async knockback" - same latency win, no extra
+threads. Only the victim's own connection is flushed early; every other viewer
+keeps the batched flush. Costs one extra syscall per landed hit.
+Default: false (batched, as before)
+
+
+### `combat.projectilesHitIntersectingTargets`
+
+`boolean` · default `false`
+
+Make a thrown projectile (potion, snowball, egg, pearl - anything using the
+projectile sweep) hit a target whose hitbox it is already inside. The swept-ray
+test needs an entry point, so a projectile spawned or arriving inside the box has
+none and passes straight through - the classic point-blank splash potion that
+doesn't splash. When the boxes intersect the hit is synthesized instead.
+Default: false (vanilla behaviour)
+
+
+### `combat.projectilePassThroughBlocks`
+
+`java.util.List<String>` · default `—`
+
+Blocks that thrown projectiles pass through instead of landing on, keyed by Bukkit
+material name.
+A thrown projectile is traced against a block's shape box rather than its collision
+box, so blocks you walk straight through still stop one: open fence gates, cobwebs,
+tripwire and its hooks, torches, levers, buttons, redstone dust, signs and plants.
+Arrows are traced the other way and already ignore all of them, which is why an
+arrow flies through an open gate and an ender pearl does not.
+Listing a block only takes effect where it has no collision box at that position, so
+a closed fence gate still stops a pearl while an open one no longer does, and listing
+a solid block such as STONE does nothing at all.
+This covers every thrown projectile, not just pearls - adding WEB lets splash
+potions, snowballs, eggs and bottles o' enchanting through it as well. Arrows and
+fishing hooks are never affected.
+Write it as a list, with the entries indented under the key - the parser rejects a
+list written at the same indentation as its key:
+    projectilePassThroughBlocks:
+      - FENCE_GATE
+      - WEB
+A useful set on a PvP server is the six wooden fence gates plus WEB, TRIPWIRE and
+TRIPWIRE_HOOK.
+Empty by default (vanilla behaviour).
+
+
+### `combat.arrowKnockbackMultiplier`
+
+`decimal` · default `1.0`
+
+Multiplies the horizontal knockback an arrow deals on hit, on top of whatever
+Punch adds. 1.0 is vanilla and 0 removes arrow knockback entirely. Applies to
+every arrow, including those fired by skeletons and dispensers. Default: 1.0
+
+
+### `combat.randomArrowTrajectory`
+
+`boolean` · default `true`
+
+This option controls whether or not to add a bit of randomness to an arrow's trajectory.
+By default, this is true (vanilla behaviour)
+
+
+### `combat.randomArrowDamage`
+
+`boolean` · default `true`
+
+This option controls whether or not there is a chance for arrow crits to deal extra damage.
+By default, this is true (vanilla behaviour)
+
+
+## `combat.knockback`
+
+These options control velocity players receive when damaged.
+
+### `combat.knockback.friction`
+
+`decimal` · default `2.0`
+
+### `combat.knockback.frictionVertical`
+
+`decimal` · default `-1.0`
+
+Friction divisor applied to the victim's vertical motion only. Any value
+<= 0 means "use friction" for all three axes, which is the vanilla shape.
+Default: -1.0 (inherit friction)
+
+
+### `combat.knockback.horizontal`
+
+`decimal` · default `0.4`
+
+### `combat.knockback.vertical`
+
+`decimal` · default `0.4`
+
+### `combat.knockback.verticalLimit`
+
+`decimal` · default `0.4000000059604645`
+
+### `combat.knockback.verticalMin`
+
+`decimal` · default `-10.0`
+
+Lower clamp on the victim's vertical motion after knockback, the mirror of
+verticalLimit. The default of -10.0 is below any reachable fall speed and so
+never clamps (vanilla behaviour); raise it (e.g. -0.5) to soften how hard a
+falling player gets spiked downward by a hit.
+
+
+### `combat.knockback.extraHorizontal`
+
+`decimal` · default `0.5`
+
+### `combat.knockback.extraVertical`
+
+`decimal` · default `0.1`
+
+### `combat.knockback.wtapExtraHorizontal`
+
+`decimal` · default `0.5`
+
+Extra knockback applied by a sprint hit, tunable separately from the
+Knockback-enchant extra above. A hit that is both sprinting and enchanted uses
+this pair for the whole bonus (the sprint state decides which pair applies).
+Defaults equal extraHorizontal/extraVertical, which is exactly vanilla.
+
+
+### `combat.knockback.wtapExtraVertical`
+
+`decimal` · default `0.1`
+
+### `combat.knockback.pointBlankUsesLookDirection`
+
+`boolean` · default `false`
+
+When attacker and victim overlap (a point-blank hit), vanilla picks a random
+knockback direction. When enabled, the victim is pushed the way the attacker is
+facing instead, so close-quarters hits stay predictable: a hit from behind
+always pushes forward. Default: false (vanilla behaviour)
+
+
+## `combat.knockback.projectiles`
+
+Per-projectile knockback. Each projectile whose override flag is true uses its
+own horizontal/vertical pair in place of the base values above for the knockback
+of its hit; overrides left off change nothing. This tunes the base impulse only -
+the Punch bonus on arrows is separate and scaled by arrowKnockbackMultiplier.
+
+## `combat.knockback.projectiles.rod`
+
+### `combat.knockback.projectiles.rod.override`
+
+`boolean` · default `false`
+
+Use these values instead of the base horizontal/vertical for this projectile.
+
+
+### `combat.knockback.projectiles.rod.horizontal`
+
+`decimal` · default `0.4`
+
+### `combat.knockback.projectiles.rod.vertical`
+
+`decimal` · default `0.4`
+
+## `combat.knockback.projectiles.arrow`
+
+### `combat.knockback.projectiles.arrow.override`
+
+`boolean` · default `false`
+
+Use these values instead of the base horizontal/vertical for this projectile.
+
+
+### `combat.knockback.projectiles.arrow.horizontal`
+
+`decimal` · default `0.4`
+
+### `combat.knockback.projectiles.arrow.vertical`
+
+`decimal` · default `0.4`
+
+## `combat.knockback.projectiles.snowball`
+
+### `combat.knockback.projectiles.snowball.override`
+
+`boolean` · default `false`
+
+Use these values instead of the base horizontal/vertical for this projectile.
+
+
+### `combat.knockback.projectiles.snowball.horizontal`
+
+`decimal` · default `0.4`
+
+### `combat.knockback.projectiles.snowball.vertical`
+
+`decimal` · default `0.4`
+
+## `combat.knockback.projectiles.egg`
+
+### `combat.knockback.projectiles.egg.override`
+
+`boolean` · default `false`
+
+Use these values instead of the base horizontal/vertical for this projectile.
+
+
+### `combat.knockback.projectiles.egg.horizontal`
+
+`decimal` · default `0.4`
+
+### `combat.knockback.projectiles.egg.vertical`
+
+`decimal` · default `0.4`
+
+## `combat.knockback.projectiles.pearl`
+
+### `combat.knockback.projectiles.pearl.override`
+
+`boolean` · default `false`
+
+Use these values instead of the base horizontal/vertical for this projectile.
+
+
+### `combat.knockback.projectiles.pearl.horizontal`
+
+`decimal` · default `0.4`
+
+### `combat.knockback.projectiles.pearl.vertical`
+
+`decimal` · default `0.4`
