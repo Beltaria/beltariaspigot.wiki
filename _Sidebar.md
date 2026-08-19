@@ -1,3 +1,7 @@
+### Reference
+
+- [Commands](Commands)
+
 ### Configuration
 
 - [Overview](Configuration)
@@ -12,6 +16,6 @@
 
 ### Elsewhere
 
-- [Javadoc](https://beltaria.github.io/maven/beltariaspigot-api/latest/)
-- [What the API adds](https://beltaria.github.io/maven/)
-- [Maven repository](https://github.com/Beltaria/maven)
+- [Javadoc](https://beltaria.github.io/beltariaspigot/beltariaspigot-api/latest/)
+- [What the API adds](https://beltaria.github.io/beltariaspigot/)
+- [GitHub repository](https://github.com/Beltaria/beltariaspigot)

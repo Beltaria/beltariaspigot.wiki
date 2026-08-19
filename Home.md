@@ -7,18 +7,19 @@ focused on PvP correctness, crash and dupe fixes, and performance.
 
 - **[Configuration reference](Configuration)** — all 146 options in `pandaspigot.yml`,
   with defaults and descriptions
-- **[Javadoc](https://beltaria.github.io/maven/beltariaspigot-api/latest/)** — the plugin API
-- **[What the API adds](https://beltaria.github.io/maven/)** — everything this fork adds
+- **[Commands](Commands)** — the 4 commands this fork adds
+- **[Javadoc](https://beltaria.github.io/beltariaspigot/beltariaspigot-api/latest/)** — the plugin API
+- **[What the API adds](https://beltaria.github.io/beltariaspigot/)** — everything this fork adds
   on top of PandaSpigot, deep-linked into the javadoc
 
 ## Using the API in a plugin
 
-The API is published to [Beltaria/maven](https://github.com/Beltaria/maven). The server
+The API is published to [Beltaria/beltariaspigot](https://github.com/Beltaria/beltariaspigot). The server
 itself is private; the API is just interfaces.
 
 ```kotlin
 repositories {
-    maven("https://raw.githubusercontent.com/Beltaria/maven/main/") {
+    maven("https://raw.githubusercontent.com/Beltaria/beltariaspigot/main/") {
         content { includeGroup("net.beltaria") }
     }
 }
