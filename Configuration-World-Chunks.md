@@ -2,7 +2,7 @@
 
 Chunk loading, saving, ticking and lighting for this world.
 
-9 options. Part of the [configuration reference](Configuration).
+10 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -22,6 +22,19 @@ Delay unloading a queued chunk by this many ticks, so chunks players repeatedly
 re-cross (near spawn, arenas, borders) are not thrashed load->save->unload->reload.
 0 disables the delay (vanilla behaviour). A value like 200 (10s) is a reasonable
 starting point; verify memory behaviour before raising it. Default: 0
+
+
+### `chunks.unloadEventCooldown`
+
+`integer` · default `600`
+
+After a plugin cancels a chunk's ChunkUnloadEvent, do not offer that chunk for
+unload again for this many ticks. Without it, a plugin holding chunks loaded (region
+protection, spawn keep-alive) has each held chunk re-queued, re-popped and re-refused
+continuously - measured at ~0.8ms/tick of pure queue churn plus the event spam the
+plugin has to answer. The plugin is still asked, once per window; a chunk it stops
+refusing unloads at most one window late. 600 (30s) matches bukkit.yml's default
+chunk-gc period. 0 re-offers immediately (vanilla behaviour). Default: 600
 
 
 ### `chunks.autoSaveInterval`
