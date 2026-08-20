@@ -4,7 +4,7 @@ Hiding what a client cannot legitimately see - players behind walls, and the blo
 in spigot.yml's anti-xray hidden-blocks list - by ray-tracing actual sightlines off the
 main thread. The worker pool is sized globally under playerOcclusion.
 
-10 options. Part of the [configuration reference](Configuration).
+11 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -148,6 +148,21 @@ resent. Default: false
 
 How far, in blocks, sightlines are traced. Candidates beyond this stay hidden
 until approached. Larger sees ravine walls sooner and traces more. Default: 48.0
+
+
+### `antiXray.rayTraceReveal.playersPerTick`
+
+`integer` · default `20`
+
+How many players may START a trace round in one tick. Each round walks the
+chunk square around that player collecting candidates, so running every player
+every tick costs (players x chunks) chunk-map lookups per tick - 10.7% of the
+server thread in a 180-player capture. With this set players take turns: each
+one is considered every ceil(players / this) ticks, so a block reveals at worst
+that many ticks later, which at these trace distances is not perceptible.
+Traces already finished are still delivered to every player every tick, so
+nothing waits longer to APPEAR once its round is done.
+0 considers every player every tick. Default: 20
 
 
 ### `antiXray.rayTraceReveal.revealBudgetPerTick`
