@@ -2,7 +2,7 @@
 
 Chunk loading, saving, ticking and lighting for this world.
 
-8 options. Part of the [configuration reference](Configuration).
+9 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -24,15 +24,30 @@ re-cross (near spawn, arenas, borders) are not thrashed load->save->unload->relo
 starting point; verify memory behaviour before raising it. Default: 0
 
 
-### `chunks.incrementalSavesPerTick`
+### `chunks.autoSaveInterval`
 
-`integer` · default `0`
+`integer` · default `-1`
 
-Save at most this many dirty chunks each tick, continuously, instead of leaving
-them all for the periodic auto-save. That both flattens the auto-save spike and
-shrinks how much work is pending when the server dies, so a crash loses less. The
-auto-save still runs and still saves whatever is left. A value like 4 is a sane
-starting point. 0 disables it (vanilla behaviour). Default: 0
+Ticks between saves of the same chunk. Chunk auto-saving is incremental (the Paper
+model): there is no periodic burst that sweeps every loaded chunk in one tick -
+instead a few chunks are written every tick, each at most once per this interval,
+so the total write volume matches vanilla with the spike spread flat. The autosave
+boundary still writes level.dat and fires WorldSaveEvent. Explicit saves
+(/save-all, plugin World.save(), shutdown) are still immediate full sweeps, and
+/save-off now silences the periodic save completely, level data included.
+-1 follows bukkit.yml's ticks-per.autosave (default 6000 = 5 minutes). 0 disables
+periodic saving for this world entirely. Replaces the old incremental-saves-per-tick
+option, which is inert if still present. Default: -1
+
+
+### `chunks.maxAutoSaveChunksPerTick`
+
+`integer` · default `24`
+
+Most chunks written per tick by the incremental saver. Raise it only if chunks
+fall behind their interval on a world with a huge resident chunk count (the
+default sustains 24 * ticks-per.autosave chunk saves per period - 144000 at the
+defaults). 0 or less stops chunk auto-saving entirely. Default: 24
 
 
 ### `chunks.tickDistance`

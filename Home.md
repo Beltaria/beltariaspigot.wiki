@@ -5,7 +5,7 @@ focused on PvP correctness, crash and dupe fixes, and performance.
 
 ## Documentation
 
-- **[Configuration reference](Configuration)** — all 146 options in `pandaspigot.yml`,
+- **[Configuration reference](Configuration)** — all 149 options in `pandaspigot.yml`,
   with defaults and descriptions
 - **[Commands](Commands)** — the 4 commands this fork adds
 - **[Javadoc](https://beltaria.github.io/beltariaspigot/beltariaspigot-api/latest/)** — the plugin API

@@ -8,7 +8,7 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 
 ## Contents
 
-- [Top level](#top-level) — 6 options
+- [Top level](#top-level) — 8 options
 - [`asyncChunks`](#asyncchunks) — 5 options
 - [`asyncEntityTracker`](#asyncentitytracker) — 4 options
 - [`asyncPathfinding`](#asyncpathfinding) — 6 options
@@ -113,6 +113,28 @@ lump. The cost is that in-game time falls behind wall-clock time by whatever was
 lost, so day/night, growth and scheduled tasks drift by that much. On a PvP server
 that is a good trade; on one where timing accuracy matters, it is not.
 Default: true (the existing behaviour)
+
+
+### `playerAutoSaveRate`
+
+`integer` · default `-1`
+
+Ticks between saves of the same player. Player auto-saving is incremental (the
+Paper model): each tick, players whose last save is older than this are written a
+few at a time, replacing the burst that saved everyone in one tick at the autosave
+boundary. Any save (periodic, disconnect, shutdown) resets a player's clock, and
+/save-all still saves everyone immediately. Server-wide, because player saving is
+server-wide. -1 follows bukkit.yml's ticks-per.autosave. 0 disables periodic player
+saving. Default: -1
+
+
+### `maxPlayerAutoSavePerTick`
+
+`integer` · default `-1`
+
+Most players written in one tick by the incremental saver. -1 picks automatically:
+20 when the resolved rate is 100 ticks or less, otherwise 10 (Paper's rule).
+Default: -1
 
 
 ## `asyncChunks`

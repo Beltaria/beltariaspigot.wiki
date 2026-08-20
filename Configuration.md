@@ -8,15 +8,15 @@ working. Options default to vanilla behaviour unless the description says otherw
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
-## Global — 47 options
+## Global — 49 options
 
 - [All global settings](Configuration-Global)
 
-## Per-world — 99 options
+## Per-world — 100 options
 
 - [All per-world settings](Configuration-Per-World)
 - [`antiXray`](Configuration-World-Anti-Xray) — 10 options
-- [`chunks`](Configuration-World-Chunks) — 8 options
+- [`chunks`](Configuration-World-Chunks) — 9 options
 - [`combat`](Configuration-World-Combat) — 40 options
 - [`entities`](Configuration-World-Entities) — 13 options
 - [`mobAi`](Configuration-World-Mob-AI) — 12 options
