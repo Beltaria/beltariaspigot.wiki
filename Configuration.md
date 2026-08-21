@@ -12,10 +12,10 @@ working. Options default to vanilla behaviour unless the description says otherw
 
 - [All global settings](Configuration-Global)
 
-## Per-world — 102 options
+## Per-world — 103 options
 
 - [All per-world settings](Configuration-Per-World)
-- [`antiXray`](Configuration-World-Anti-Xray) — 11 options
+- [`antiXray`](Configuration-World-Anti-Xray) — 12 options
 - [`chunks`](Configuration-World-Chunks) — 10 options
 - [`combat`](Configuration-World-Combat) — 40 options
 - [`entities`](Configuration-World-Entities) — 13 options

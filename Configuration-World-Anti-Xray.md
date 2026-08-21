@@ -4,7 +4,7 @@ Hiding what a client cannot legitimately see - players behind walls, and the blo
 in spigot.yml's anti-xray hidden-blocks list - by ray-tracing actual sightlines off the
 main thread. The worker pool is sized globally under playerOcclusion.
 
-11 options. Part of the [configuration reference](Configuration).
+12 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -111,6 +111,19 @@ Beyond this many blocks, pairs are not traced and stay always visible.
 0 covers the full tracked range, which is what you want - ESP at any tracked
 distance is actionable. A positive value bounds the engine's work on very
 crowded servers at the cost of long-range ESP working again past it. Default: 0
+
+
+### `antiXray.hidePlayersBehindWalls.snapshotReuseTicks`
+
+`integer` · default `20`
+
+How many ticks a viewer's chunk snapshot may be reused across trace rounds
+before it is rebuilt. The snapshot holds chunk REFERENCES, so block edits are
+seen live through it; only chunk load/unload state ages, and a stale cell can
+only lean VISIBLE (the engine's promised fail direction). Rebuilding it was the
+single most expensive main-thread step of the player half (up to ~441 chunk
+lookups per viewer per round). 0 rebuilds every round - the pre-reuse behavior.
+Default: 20 (one second)
 
 
 ## `antiXray.rayTraceReveal`
