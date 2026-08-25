@@ -12,12 +12,12 @@ working. Options default to vanilla behaviour unless the description says otherw
 
 - [All global settings](Configuration-Global)
 
-## Per-world — 103 options
+## Per-world — 105 options
 
 - [All per-world settings](Configuration-Per-World)
 - [`antiXray`](Configuration-World-Anti-Xray) — 12 options
 - [`chunks`](Configuration-World-Chunks) — 10 options
-- [`combat`](Configuration-World-Combat) — 40 options
+- [`combat`](Configuration-World-Combat) — 42 options
 - [`entities`](Configuration-World-Entities) — 13 options
 - [`mobAi`](Configuration-World-Mob-AI) — 12 options
 - [`oreMultipliers`](Configuration-World-Ore-Multipliers) — 10 options

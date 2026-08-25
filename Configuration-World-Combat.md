@@ -2,11 +2,11 @@
 
 Everything PvP: reach, timing, knockback, sprint and projectiles.
 
-40 options. Part of the [configuration reference](Configuration).
+42 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
-Subsections: `knockback`
+Subsections: `armorDurability`, `knockback`
 
 
 ### `combat.invulnerabilityTicks`
@@ -186,6 +186,24 @@ By default, this is true (vanilla behaviour)
 This option controls whether or not there is a chance for arrow crits to deal extra damage.
 By default, this is true (vanilla behaviour)
 
+
+## `combat.armorDurability`
+
+What each armor piece loses in durability when its wearer takes a hit. Vanilla
+charges the hit's damage divided by four, at least one point, so a server-side damage
+multiplier wears armor out proportionally faster. multiplier scales the hit before
+that division (0.5 undoes a 2x damage multiplier exactly; the one-point floor stays).
+maxPerHit caps what a piece can lose per hit, 0 = no cap; 1 is Paper-1.7's 'one
+durability point per hit'. Unbreaking and PlayerItemDamageEvent still see the result.
+Defaults: multiplier 1.0, maxPerHit 0 (vanilla behaviour)
+
+### `combat.armorDurability.multiplier`
+
+`decimal` · default `1.0`
+
+### `combat.armorDurability.maxPerHit`
+
+`integer` · default `0`
 
 ## `combat.knockback`
 
