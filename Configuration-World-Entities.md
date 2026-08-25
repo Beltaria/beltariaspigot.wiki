@@ -178,6 +178,12 @@ so a map can accumulate them without bound until it is expensive to send.
 
 `boolean` · default `true`
 
+Treat liquid as fully absorbing an explosion ray instead of tracing through it
+(TacoSpigot). Close to what water and lava's blast resistance does in vanilla anyway,
+but not bit-identical.
+Default: true (deviates from vanilla; PandaSpigot's default)
+
+
 ### `entities.optimizeArmorStandMovement`
 
 `boolean` · default `false`

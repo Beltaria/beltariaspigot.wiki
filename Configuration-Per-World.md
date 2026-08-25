@@ -37,6 +37,7 @@ How many ticks in between sending time updates to players?
 The vanilla option is 20 (every second), but PandaSpigot sets the default
 to 100 (every 5 seconds). You would probably be fine setting this even
 higher, unless you're constantly changing the time, or the server is lagging.
+Default: 100 (deviates from vanilla; PandaSpigot's default)
 
 
 ### `smoothTeleportation`

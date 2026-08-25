@@ -54,6 +54,7 @@ that: equal caps, in which case no line-of-sight ray is traced at all. Lower it
 below attackReachSquared to re-enable the nerf - 9.0 for vanilla, or a softer
 12.75 as some PvP forks ship - ideally together with threeRayLineOfSight so the
 nerf only hits genuinely obstructed attacks.
+Default: 36.0 (deviates from vanilla; PandaSpigot's GH-244 default)
 
 
 ### `combat.threeRayLineOfSight`

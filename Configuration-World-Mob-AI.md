@@ -57,7 +57,7 @@ Default: false (vanilla behaviour)
 
 ### `mobAi.reduceMeleeAttackSearches`
 
-`boolean` · default `true`
+`boolean` · default `false`
 
 Cut the redundant path searches the melee-attack goal runs. Two of them.
 The goal selector asks the goal "can you start?" every third tick for every mob that
@@ -73,12 +73,12 @@ the identical search on the very next tick and discard the one it had just been 
 With this on it keeps that path and seeds the cooldown normally, so the mob follows a
 path computed one tick earlier - about a quarter of a block of staleness against a
 sprinting player.
-Default: true (deviates from vanilla, but only in how often a search runs)
+Default: false (vanilla behaviour; enabling it changes only how often a search runs)
 
 
 ### `mobAi.keepMeleeAttackGoalActive`
 
-`boolean` · default `true`
+`boolean` · default `false`
 
 Keep the melee-attack goal running while its target is alive and within the mob's
 home range, instead of dropping it the moment the mob runs out of path.
@@ -94,12 +94,12 @@ with 2000 zombies on a single player. Held open, the goal repaths through its ow
 The visible change is that an aggravated mob is stickier: it no longer briefly releases
 the goal on arrival and let a wander goal step it away. Attack timing is unaffected -
 the attack cooldown is a field that already survived the restarts.
-Default: true (deviates from vanilla)
+Default: false (vanilla behaviour)
 
 
 ### `mobAi.pathfindingMaxNodes`
 
-`integer` · default `3000`
+`integer` · default `0`
 
 Cap how many nodes one path search may expand before it gives up and returns the
 best route it found so far.
@@ -109,11 +109,11 @@ several thousand nodes for a single search, and a mob that cannot reach its targ
 expands every reachable node in range before conceding. The algorithm already has a
 correct partial exit for that case (it returns the closest node it reached); this just
 reaches it sooner, so the worst case is bounded instead of open-ended.
-The default is high enough that ordinary searches finish long before hitting it and
-return exactly what vanilla would - it clips only the pathological ones. Lower it if
-you would rather mobs solve long detours in several steps as they advance. Any value
-below 1 removes the cap entirely.
-Default: 3000
+3000 is high enough that ordinary searches finish long before hitting it and return
+exactly what vanilla would - it clips only the pathological ones. Lower it if you would
+rather mobs solve long detours in several steps as they advance. Any value below 1
+leaves the search unbounded.
+Default: 0 (vanilla behaviour)
 
 
 ### `mobAi.pathfindingRange`

@@ -26,7 +26,7 @@ starting point; verify memory behaviour before raising it. Default: 0
 
 ### `chunks.unloadEventCooldown`
 
-`integer` · default `600`
+`integer` · default `0`
 
 After a plugin cancels a chunk's ChunkUnloadEvent, do not offer that chunk for
 unload again for this many ticks. Without it, a plugin holding chunks loaded (region
@@ -34,7 +34,8 @@ protection, spawn keep-alive) has each held chunk re-queued, re-popped and re-re
 continuously - measured at ~0.8ms/tick of pure queue churn plus the event spam the
 plugin has to answer. The plugin is still asked, once per window; a chunk it stops
 refusing unloads at most one window late. 600 (30s) matches bukkit.yml's default
-chunk-gc period. 0 re-offers immediately (vanilla behaviour). Default: 600
+chunk-gc period. 0 re-offers immediately.
+Default: 0 (vanilla behaviour)
 
 
 ### `chunks.autoSaveInterval`

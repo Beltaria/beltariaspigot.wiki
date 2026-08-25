@@ -28,12 +28,8 @@ Everything else ships with vanilla behaviour.
 
 | Option | Scope | Default |
 | --- | --- | --- |
-| `movement.verticalDesyncTolerance` | Global | `0.75` |
-| `movement.validateWhileStuck` | Global | `true` |
-| `movement.enderPearlSafeLanding` | Global | `true` |
-| `combat.disableKnockbackEnchantment` | Global | `true` |
-| `combat.disablePunchEnchantment` | Global | `true` |
-| `combat.disableFishingRodPlayerCombat` | Global | `true` |
-| `combat.ignoreUseItemRightAfterDrop` | Global | `true` |
-| `mobAi.reduceMeleeAttackSearches` | Per-world | `true` |
-| `mobAi.keepMeleeAttackGoalActive` | Per-world | `true` |
+| `trackPluginScoreboards` | Global | `false` |
+| `betterSpawnProtection` | Global | `true` |
+| `timeUpdateFrequency` | Per-world | `100` |
+| `entities.optimizeLiquidExplosions` | Per-world | `true` |
+| `combat.attackReachWithoutLosSquared` | Per-world | `36.0` |

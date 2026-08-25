@@ -35,20 +35,26 @@ degraded GC performance due to the number of scoreboards held on by weak referen
 Most plugins don't even need the (vanilla) functionality that requires all plugin
 scoreboards to be tracked by the server. Instead, only track scoreboards when an
 objective is added with a non-dummy criteria.
+Default: false (deviates from vanilla; PandaSpigot's default - true tracks every plugin
+scoreboard as vanilla does)
 
 
 ### `betterSpawnProtection`
 
 `boolean` · default `true`
 
-Protect spawn from explosions
+Protect spawn from explosions, which vanilla spawn protection does not cover.
+Default: true (deviates from vanilla; PandaSpigot's default)
 
 
 ### `optimizeSuffocationCheck`
 
-`boolean` · default `true`
+`boolean` · default `false`
 
-Whether to enable the optimize suffocation check.
+Run the suffocation check every tenth tick instead of every tick (a Paper backport).
+An entity inside a block takes its first suffocation damage up to nine ticks later than
+vanilla; the damage rate after that is unchanged.
+Default: false (vanilla behaviour)
 
 
 ### `honourTicksPerAnimalSpawns`
@@ -376,7 +382,7 @@ Server-wide combat rules. Per-world PvP tuning lives under worlds.
 
 ### `combat.disableKnockbackEnchantment`
 
-`boolean` · default `true`
+`boolean` · default `false`
 
 Stop the Knockback enchantment being obtainable. It is no longer offered by enchanting
 tables, and no longer appears in loot or villager trades, so it cannot be come by in
@@ -384,22 +390,22 @@ normal play.
 The enchantment itself still works. An item that already carries it, or one handed out
 by a command or a plugin, knocks back exactly as vanilla - so a Knockback sword remains
 something you can deliberately give out. Anvils can still combine it onto an item.
-Default: true (deviates from vanilla)
+Default: false (vanilla behaviour)
 
 
 ### `combat.disablePunchEnchantment`
 
-`boolean` · default `true`
+`boolean` · default `false`
 
 Stop the Punch enchantment being obtainable, the same way as knockback above: no
 enchanting table offer, no loot, no villager trade. A Punch bow that already exists
 still fires arrows with the extra knockback.
-Default: true (deviates from vanilla)
+Default: false (vanilla behaviour)
 
 
 ### `combat.disableFishingRodPlayerCombat`
 
-`boolean` · default `true`
+`boolean` · default `false`
 
 Stop a fishing rod working as a weapon against players. The bobber still hooks them,
 still costs the rod its durability and still fires PlayerFishEvent, so rod mechanics and
@@ -411,12 +417,12 @@ and an EntityDamageByEntityEvent that combat plugins read as PvP and tag on. Ree
 adds a second pull, this time toward whoever cast it. Between them that is the rod as it
 is used in 1.8 PvP.
 Mobs are not affected either way - a rod still hits and reels those in as vanilla.
-Default: true (deviates from vanilla)
+Default: false (vanilla behaviour)
 
 
 ### `combat.ignoreUseItemRightAfterDrop`
 
-`boolean` · default `true`
+`boolean` · default `false`
 
 Ignore a use-item packet that raced a drop by the same player. The 1.8 client
 decides "start eating/blocking" against its own inventory before the server has
@@ -430,7 +436,7 @@ while using something unrelated agrees with the server and is unaffected, includ
 holding the drop key down, who on a bare time window could never right-click at all.
 An ignored use is answered with the authoritative held slot, so the client aborts the
 use it began locally instead of finishing an animation the server never started.
-Default: true (deviates from vanilla)
+Default: false (vanilla behaviour)
 
 
 ### `combat.hideTrackedPlayerInfo`
@@ -479,12 +485,13 @@ match your proxy's online-mode setting.
 
 ### `connection.validateUsernames`
 
-`boolean` · default `true`
+`boolean` · default `false`
 
 Reject logins whose username is not a valid Minecraft name (letters, digits,
 underscore, 1-16 chars). Protects offline/proxy servers from crafted usernames that
 break scoreboards/teams or corrupt username-keyed files. Disable if you use Floodgate/
 Geyser or another system that permits non-standard usernames.
+Default: false (vanilla behaviour)
 
 
 ### `connection.keepAliveTimeoutSeconds`
@@ -530,23 +537,23 @@ Server-side validation of where a client claims to be.
 
 ### `movement.verticalDesyncTolerance`
 
-`decimal` · default `0.75`
+`decimal` · default `0`
 
 How far, in blocks, a player's claimed height may differ from the height the server's
 own collision resolution produced before the move counts as "moved wrongly". 1.8 ships
 this test as "if (d12 > -0.5 || d12 < 0.5)", which is true for every number, so the
 vertical part of the check has never actually run: a player below a floor can claim to
 be standing above it and be believed. The horizontal components were always checked.
-Kept above the 0.6 block step height by default, because a player walking up a slab can
-resolve the step slightly differently from the server and rubber-banding stairs would be
-worse than the exploit. Lower it to 0.5 for what vanilla appears to have intended.
-0 or less restores 1.8 behaviour and disables the check.
-Default: 0.75 (deviates from vanilla)
+0 or less keeps 1.8 behaviour: the check stays off. To enable it, 0.75 stays above the
+0.6 block step height, because a player walking up a slab can resolve the step slightly
+differently from the server and rubber-banding stairs would be worse than the exploit;
+0.5 is what vanilla appears to have intended.
+Default: 0 (vanilla behaviour)
 
 
 ### `movement.validateWhileStuck`
 
-`boolean` · default `true`
+`boolean` · default `false`
 
 Keep validating movement for a player who is already inside a block. Vanilla skips
 the entire setback - both the "moved wrongly" and the "ended up inside a block" tests -
@@ -558,7 +565,7 @@ With this enabled the "moved wrongly" test still applies while stuck. Escaping i
 affected: a block already overlapping a player does not resist their movement, so the
 server agrees with the client and lets them out. A wall they are not yet inside does
 resist, and that is the case this stops.
-Default: true (deviates from vanilla)
+Default: false (vanilla behaviour)
 
 
 ### `movement.maxPacketsPerTick`
@@ -585,7 +592,7 @@ See also keep-alive-timeout-seconds, which bounds how long the freeze itself can
 
 ### `movement.enderPearlSafeLanding`
 
-`boolean` · default `true`
+`boolean` · default `false`
 
 Refuse an ender pearl teleport that would leave the player inside a solid block.
 1.8 teleports the thrower to the pearl's own position, and a pearl is a 0.25 cube while
@@ -596,7 +603,7 @@ it is. That is how a pearl thrown at the underside of a claimed base puts the th
 inside it. When the landing is blocked the pearl is still consumed and the player simply
 does not move.
 This also refuses pearls that 1.8 players legitimately throw to stick inside a wall.
-Default: true (deviates from vanilla)
+Default: false (vanilla behaviour)
 
 
 ## `playerOcclusion`
