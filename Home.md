@@ -3,6 +3,11 @@
 A Minecraft 1.8.8 server fork built on [PandaSpigot](https://github.com/hpfxd/PandaSpigot),
 focused on PvP correctness, crash and dupe fixes, and performance.
 
+**Status: experimental.** Stability is the goal, not a guarantee. Builds are rolling (every
+push is a release, only the newest ten are kept), anything can change between two of them,
+the invasive subsystems are opt-in and off by default, and the API is a `-SNAPSHOT`. Keep
+backups and boot a new build on a test server before it reaches players.
+
 ## Documentation
 
 - **[Configuration reference](Configuration)** — all 152 options in `pandaspigot.yml`,
