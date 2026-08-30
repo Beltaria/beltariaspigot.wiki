@@ -8,13 +8,13 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 
 ## Contents
 
-- [Top level](#top-level) — 8 options
+- [Top level](#top-level) — 9 options
 - [`asyncChunks`](#asyncchunks) — 5 options
 - [`asyncEntityTracker`](#asyncentitytracker) — 4 options
 - [`asyncPathfinding`](#asyncpathfinding) — 6 options
 - [`books`](#books) — 3 options
 - [`chunkPacketCache`](#chunkpacketcache) — 1 option
-- [`combat`](#combat) — 5 options
+- [`combat`](#combat) — 6 options
 - [`connection`](#connection) — 7 options
 - [`movement`](#movement) — 4 options
 - [`playerOcclusion`](#playerocclusion) — 1 option
@@ -119,6 +119,21 @@ lump. The cost is that in-game time falls behind wall-clock time by whatever was
 lost, so day/night, growth and scheduled tasks drift by that much. On a PvP server
 that is a good trade; on one where timing accuracy matters, it is not.
 Default: true (the existing behaviour)
+
+
+### `asyncPlayerFileWrites`
+
+`boolean` · default `true`
+
+Write player .dat files and statistics on a background thread. The snapshot is
+still taken on the main thread - that is what keeps a save from racing the live
+inventory - and only the gzip, the write and the rename move off it; a read that
+arrives before the bytes land is served the pending snapshot, so nothing observes a
+stale file. Shutdown waits for the queue to drain.
+Turn it off to write inline on the main thread, as vanilla does, if you would rather
+pay the tick time than have saves in flight - on a stalling disk that shows up as
+'Player file IO did not drain within 60s' at shutdown.
+Default: true (deviates from vanilla)
 
 
 ### `playerAutoSaveRate`
@@ -365,7 +380,11 @@ per connection, so nothing breaks; they just do not benefit. Behind a proxy that
 carries ViaVersion itself, every backend connection is eligible.
 While enabled, chunks are sent as single packets rather than spigot's bulk packet
 (a shared frame cannot be spliced into per-player bulks); the per-packet overhead
-this re-adds is a few bytes against payloads of tens of kilobytes. Default: false
+this re-adds is a few bytes against payloads of tens of kilobytes.
+One trade to know about if you also run anti-xray: the bulk packet obfuscates on the
+netty thread, while a single chunk packet obfuscates on the main thread as it is built.
+The pass runs once per chunk here instead of once per viewer, but it runs on the tick
+thread, so a join flood moves that work onto MSPT. Default: false
 
 
 ### `chunkPacketCache.enabled`
@@ -403,6 +422,17 @@ still fires arrows with the extra knockback.
 Default: false (vanilla behaviour)
 
 
+### `combat.lagCompensation`
+
+`boolean` · default `true`
+
+Measure block breaking and eating/drinking against wall clock rather than against the
+tick counter, so they still take the time the client expects when the server falls
+behind. Turn it off to time both in server ticks, as vanilla does - worth knowing if
+you run an anti-cheat that compares elapsed server ticks against expected dig time.
+Default: true (deviates from vanilla; Paper applies this unconditionally)
+
+
 ### `combat.disableFishingRodPlayerCombat`
 
 `boolean` · default `false`
@@ -417,6 +447,10 @@ and an EntityDamageByEntityEvent that combat plugins read as PvP and tag on. Ree
 adds a second pull, this time toward whoever cast it. Between them that is the rod as it
 is used in 1.8 PvP.
 Mobs are not affected either way - a rod still hits and reels those in as vanilla.
+A player the rod could not have hit anyway is not hooked either: creative and otherwise
+invulnerable players, everyone in a world with pvp off, and team-mates with friendly
+fire off. Since no damage event is fired, a plugin that vetoes one no longer keeps a
+player un-hooked - use ProjectileCollideEvent for that.
 Default: false (vanilla behaviour)
 
 
@@ -449,13 +483,15 @@ their active potion effects, and the full item stacks of their armour including
 durability and enchantment levels, to everyone tracking them. Vanilla ignores all of
 it; modified clients render it as health bars, effect lists and armour HUDs.
 With this on, players other than the subject receive:
-  - the subject's maximum health in place of their current health. Max health is
-    already broadcast in the attribute packet, so this reveals nothing new, and the
-    death animation is driven by a separate status packet and still plays.
-  - a fixed potion colour instead of the one mixed from their active effects. The
-    colour is what draws the swirl particles, so the swirls still appear exactly as
-    in vanilla; only which effects produced them becomes unreadable. A player with
-    no effects still sends none, so they do not gain swirls.
+  - a flat 1 health while the subject is alive, so the field says only that they are.
+    Zero passes through, because the client advances the death animation for as long
+    as its copy of this field stays at or below zero.
+  - zero absorption hearts. Nothing renders another player's absorption, while the
+    real value falls by exactly the damage each hit did.
+  - effect packets with the level replaced by nonsense. The swirl colour itself is
+    sent unchanged - it is information vanilla draws, and rewriting it would change
+    what players see - so which effects someone has stays readable; how strong they
+    are does not.
   - armour and held items with the damage value zeroed, but only for items that use
     that field as durability. On everything else it is the variant - wool colour,
     potion type, skull type - and is left alone. Enchantment levels are flattened to
@@ -464,7 +500,9 @@ With this on, players other than the subject receive:
 The subject always receives their own real values, so nothing changes for the player
 the data is about.
 This raises the cost of cheating, it does not end it: health can still be estimated
-from hurt animations, sounds and knockback. Note also that a scoreboard health
+from hurt animations, sounds and knockback, and the attribute packet still carries the
+modifiers that Speed, Slowness and Health Boost attach, so those three levels remain
+readable. Note also that a scoreboard health
 objective in belowName or the player list broadcasts health by design, through a
 different packet this does not touch - check your plugins before relying on this.
 Default: false (vanilla behaviour)

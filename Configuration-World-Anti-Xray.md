@@ -171,8 +171,15 @@ How many players may START a trace round in one tick. Each round walks the
 chunk square around that player collecting candidates, so running every player
 every tick costs (players x chunks) chunk-map lookups per tick - 10.7% of the
 server thread in a 180-player capture. With this set players take turns: each
-one is considered every ceil(players / this) ticks, so a block reveals at worst
-that many ticks later, which at these trace distances is not perceptible.
+one gets a round every ceil(players / this) ticks.
+That is the wait for a player's NEXT ROUND, not the wait for a given block. A
+round only tests revealBudgetPerTick candidates, and a player standing in a cave
+wall of coal can have thousands in range, so a newly exposed ore is reached after
+(its position in that player's candidate stream / revealBudgetPerTick) rounds -
+which at the defaults, with a couple of thousand candidates and 200 players, can
+be several hundred ticks. It renders as stone until then. Raise
+revealBudgetPerTick, lower maxTraceDistance, or lower this, if that matters more
+than the scan cost.
 Traces already finished are still delivered to every player every tick, so
 nothing waits longer to APPEAR once its round is done.
 0 considers every player every tick. Default: 20

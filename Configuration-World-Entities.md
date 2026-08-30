@@ -2,7 +2,7 @@
 
 Entity crowding, limits and cleanup. Mob BEHAVIOUR lives under mobAi.
 
-13 options. Part of the [configuration reference](Configuration).
+14 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -155,9 +155,10 @@ dropped gear should stay long enough to be recovered. Empty by default.
 
 `boolean` · default `false`
 
-Remove projectiles (arrows, snowballs, eggs, thrown potions) that end up in an
-unloaded chunk, instead of leaving them to force chunk loads. Mirrors the existing
-removeUnloadedEnderPearls/FallingBlocks/TNTEntities options. Default: false
+Remove projectiles - arrows, snowballs, eggs, thrown potions, ender pearls -
+that leave the loaded area. Such a projectile belongs to no chunk, is never
+deactivated, and ticks for as long as the server runs. Mirrors PaperSpigot's
+remove-unloaded.enderpearls / falling-blocks / tnt-entities. Default: false
 
 
 ### `entities.maxMapDecorations`
@@ -187,3 +188,12 @@ Default: true (deviates from vanilla; PandaSpigot's default)
 ### `entities.optimizeArmorStandMovement`
 
 `boolean` · default `false`
+
+### `entities.armorStandCollisionLookups`
+
+`boolean` · default `true`
+
+Armor stands look for entities inside their own bounding box every tick, so that a
+rideable minecart driven into one gets pushed away. Turn this off to skip the scan;
+stands then stop pushing minecarts. Paper ships the same switch as
+armor-stands-do-collision-entity-lookups.

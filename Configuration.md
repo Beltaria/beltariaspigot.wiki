@@ -8,17 +8,17 @@ working. Options default to vanilla behaviour unless the description says otherw
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
-## Global — 49 options
+## Global — 51 options
 
 - [All global settings](Configuration-Global)
 
-## Per-world — 105 options
+## Per-world — 106 options
 
 - [All per-world settings](Configuration-Per-World)
 - [`antiXray`](Configuration-World-Anti-Xray) — 12 options
 - [`chunks`](Configuration-World-Chunks) — 10 options
 - [`combat`](Configuration-World-Combat) — 42 options
-- [`entities`](Configuration-World-Entities) — 13 options
+- [`entities`](Configuration-World-Entities) — 14 options
 - [`mobAi`](Configuration-World-Mob-AI) — 12 options
 - [`oreMultipliers`](Configuration-World-Ore-Multipliers) — 10 options
 
@@ -30,6 +30,8 @@ Everything else ships with vanilla behaviour.
 | --- | --- | --- |
 | `trackPluginScoreboards` | Global | `false` |
 | `betterSpawnProtection` | Global | `true` |
+| `asyncPlayerFileWrites` | Global | `true` |
+| `combat.lagCompensation` | Global | `true` |
 | `timeUpdateFrequency` | Per-world | `100` |
 | `entities.optimizeLiquidExplosions` | Per-world | `true` |
 | `combat.attackReachWithoutLosSquared` | Per-world | `36.0` |

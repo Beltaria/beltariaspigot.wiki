@@ -18,6 +18,9 @@ a second) and it is what caps the hit rate of 1.8 combat: the counter also gates
 half-window in which a stronger hit still lands, so lowering it lets combos connect
 faster and raises effective DPS, closer to 1.7 PvP. Players only - mobs keep vanilla
 timing. Retune your knockback settings alongside it, since hits land more often.
+Written to a player when they join, when they respawn, when they move to a world
+configured differently and after /beltariareload - so a plugin calling
+setMaximumNoDamageTicks or setNoDamageTicks afterwards keeps the last word.
 -1 keeps whatever vanilla set. Default: -1 (vanilla behaviour)
 
 
@@ -116,11 +119,13 @@ Default: false (vanilla behaviour)
 `boolean` · default `false`
 
 Flush the victim's connection the moment their knockback velocity packet is
-written, instead of leaving it for the end-of-tick consolidated flush. The packet
-reaches the client up to a full tick's processing earlier, which is the honest
-version of what PvP forks sell as "async knockback" - same latency win, no extra
-threads. Only the victim's own connection is flushed early; every other viewer
-keeps the batched flush. Costs one extra syscall per landed hit.
+written, instead of leaving it for the end-of-tick consolidated flush, so the packet
+reaches the client by the remainder of that pass earlier. Only the victim's own
+connection is flushed early; every other viewer keeps the batched flush.
+This only affects packets written while flushing is held back - the entity tracker's
+pass, which is where projectile and explosion knockback is sent. A melee hit is
+handled inside its own packet, outside any such window, so its velocity packet has
+already gone out with the write and there is nothing left to advance.
 Default: false (batched, as before)
 
 
@@ -192,13 +197,15 @@ By default, this is true (vanilla behaviour)
 
 What each armor piece loses in durability when its wearer takes a hit. Vanilla
 charges the hit's damage divided by four, at least one point, so a server-side damage
-multiplier wears armor out proportionally faster. multiplier scales the hit before
-that division (0.5 undoes a 2x damage multiplier exactly; the one-point floor stays).
+multiplier wears armor out proportionally faster.
+lossMultiplier scales the WEAR, not the damage: 0.5 halves how fast armor wears out
+and so undoes a 2x damage multiplier exactly, while 2.0 wears it out twice as fast.
+Nobody takes more or less damage either way. The one-point floor stays.
 maxPerHit caps what a piece can lose per hit, 0 = no cap; 1 is Paper-1.7's 'one
 durability point per hit'. Unbreaking and PlayerItemDamageEvent still see the result.
-Defaults: multiplier 1.0, maxPerHit 0 (vanilla behaviour)
+Defaults: lossMultiplier 1.0, maxPerHit 0 (vanilla behaviour)
 
-### `combat.armorDurability.multiplier`
+### `combat.armorDurability.lossMultiplier`
 
 `decimal` · default `1.0`
 

@@ -20,7 +20,7 @@ Server-wide settings live in the [global reference](Configuration-Global).
 - [`worlds.<world>.antiXray`](Configuration-World-Anti-Xray) — 12 options
 - [`worlds.<world>.chunks`](Configuration-World-Chunks) — 10 options
 - [`worlds.<world>.combat`](Configuration-World-Combat) — 42 options
-- [`worlds.<world>.entities`](Configuration-World-Entities) — 13 options
+- [`worlds.<world>.entities`](Configuration-World-Entities) — 14 options
 - [`worlds.<world>.mobAi`](Configuration-World-Mob-AI) — 12 options
 - [`worlds.<world>.oreMultipliers`](Configuration-World-Ore-Multipliers) — 10 options
 
@@ -70,8 +70,11 @@ Which redstone dust algorithm to use.
   VANILLA          - stock 1.8 behaviour (recursive re-scan of the wire network).
   EIGENCRAFT       - theosib's accelerator: walks the network breadth-first instead,
                      cutting power changes and block updates on large contraptions.
-                     Matches vanilla results; EXPERIMENTAL here, so verify your
-                     contraptions before relying on it in production.
+                     Same final power levels as vanilla. The order in which the
+                     neighbours of the triggering wire are updated can still differ:
+                     1.8 gives a block update no source position, and where it cannot
+                     be recovered the walk picks a heading at random. EXPERIMENTAL
+                     here, so verify your contraptions before relying on it.
   ALTERNATE_CURRENT- SpaceWalker's Alternate Current: rebuilds the wire network as a
                      graph and updates it in one pass. Fastest of the three, and like
                      EIGENCRAFT it changes wire update order, so also EXPERIMENTAL.
