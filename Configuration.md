@@ -12,7 +12,7 @@ working. Options default to vanilla behaviour unless the description says otherw
 
 - [All global settings](Configuration-Global)
 
-## Per-world — 106 options
+## Per-world — 107 options
 
 - [All per-world settings](Configuration-Per-World)
 - [`antiXray`](Configuration-World-Anti-Xray) — 12 options
@@ -34,4 +34,5 @@ Everything else ships with vanilla behaviour.
 | `combat.lagCompensation` | Global | `true` |
 | `timeUpdateFrequency` | Per-world | `100` |
 | `entities.optimizeLiquidExplosions` | Per-world | `true` |
+| `hoppers.cooldownWhenFull` | Per-world | `true` |
 | `combat.attackReachWithoutLosSquared` | Per-world | `36.0` |

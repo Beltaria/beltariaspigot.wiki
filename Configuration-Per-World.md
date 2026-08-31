@@ -14,6 +14,7 @@ Server-wide settings live in the [global reference](Configuration-Global).
 ## Contents
 
 - [Top level](#top-level) — 6 options
+- [`worlds.<world>.hoppers`](#worldsworldhoppers) — 1 option
 
 ## Larger sections
 
@@ -112,3 +113,23 @@ In POSITION and BLOCK modes a cancelled event may snap the view back to a
 rotation older than vanilla would; enabling smooth-teleportation avoids the
 visible head jerk because the snapback then leaves rotation untouched.
 Default: VANILLA
+
+
+## `worlds.<world>.hoppers`
+
+Hopper transfer behaviour.
+
+
+### `hoppers.cooldownWhenFull`
+
+`boolean` · default `true`
+
+When a hopper attempts a transfer and moves nothing - its destination cannot
+take the items, or what it tried to pull would not fit - it goes on its normal
+ticks-per.hopper-transfer cooldown (spigot.yml, 8 ticks) instead of retrying
+every tick. A stuck hopper otherwise re-scans its neighbours 20 times a second.
+The pause means a transfer resumes up to hopper-transfer ticks later than
+vanilla once space appears, which can nudge tick-exact sorting contraptions;
+paper.yml's use-hopper-check is the older, off-by-default form of the same idea
+and is unaffected by this option.
+Default: true (deviates from vanilla; Paper ships cooldown-when-full on)
