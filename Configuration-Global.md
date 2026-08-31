@@ -19,7 +19,7 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 - [`movement`](#movement) — 4 options
 - [`playerOcclusion`](#playerocclusion) — 1 option
 - [`pregen`](#pregen) — 3 options
-- [`watchdog`](#watchdog) — 3 options
+- [`watchdog`](#watchdog) — 2 options
 
 ## Top level
 
@@ -723,15 +723,3 @@ Must be lower than Spigot's watchdog timeout-time to have any effect.
 
 How often, in seconds, to repeat the early-warning dump while the server remains
 unresponsive. Default: 5
-
-
-### `watchdog.dupeSentinelIntervalTicks`
-
-`integer` · default `0`
-
-Ticks between sweeps of the duplication sentinel, which walks loaded entities
-and inventories read-only and warns about the states that precede an item dupe:
-two live entities sharing a UUID, an entity registered in the wrong chunk slice,
-one ItemStack object referenced from two slots, a stack with a non-positive count.
-A finding names the offender; report it upstream. Runs on the main thread, so keep
-the interval large (1200 = once a minute). 0 or less disables the sweep. Default: 0
