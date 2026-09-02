@@ -15,11 +15,14 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 - [`books`](#books) — 3 options
 - [`chunkPacketCache`](#chunkpacketcache) — 1 option
 - [`combat`](#combat) — 6 options
-- [`connection`](#connection) — 7 options
 - [`movement`](#movement) — 4 options
 - [`playerOcclusion`](#playerocclusion) — 1 option
 - [`pregen`](#pregen) — 3 options
 - [`watchdog`](#watchdog) — 2 options
+
+## Larger sections
+
+- [`connection`](Configuration-Global-Connection) — 8 options
 
 ## Top level
 
@@ -506,66 +509,6 @@ readable. Note also that a scoreboard health
 objective in belowName or the player list broadcasts health by design, through a
 different packet this does not touch - check your plugins before relying on this.
 Default: false (vanilla behaviour)
-
-
-## `connection`
-
-Logins, proxies and abusive packet traffic.
-
-
-### `connection.proxyOnlineMode`
-
-`boolean` · default `true`
-
-Instructs the server how to handle player UUIDs and data when behind a proxy. Set to
-match your proxy's online-mode setting.
-
-
-### `connection.validateUsernames`
-
-`boolean` · default `false`
-
-Reject logins whose username is not a valid Minecraft name (letters, digits,
-underscore, 1-16 chars). Protects offline/proxy servers from crafted usernames that
-break scoreboards/teams or corrupt username-keyed files. Disable if you use Floodgate/
-Geyser or another system that permits non-standard usernames.
-Default: false (vanilla behaviour)
-
-
-### `connection.keepAliveTimeoutSeconds`
-
-`integer` · default `0`
-
-Disconnect a player who has not answered a keep-alive packet within this many
-seconds. Without it the only backstop is netty's 30s read timeout, so a dead
-connection can linger as a ghost combat target. Keep this generous: 1.8 clients
-behind proxies or ViaRewind can be slow to answer, and too low a value kicks
-legitimate players. 0 disables the check (default, vanilla behaviour).
-
-
-### `connection.logPlayerIpAddresses`
-
-`boolean` · default `true`
-
-Whether player IP addresses should be logged by the server. This does not impact
-the ability of plugins to log the IP addresses of players.
-
-
-### `connection.tabSpamIncrement`
-
-`integer` · default `10`
-
-### `connection.tabSpamLimit`
-
-`integer` · default `500`
-
-### `connection.packetLimiter`
-
-`PacketLimiterConfig` · default `—`
-
-Limits incoming packets from players. See Paper's documentation for more info:
-https://docs.papermc.io/paper/reference/paper-global-configuration#packet-limiter
-(note that "max-packet-rate" is renamed to "maxPacketRate")
 
 
 ## `movement`

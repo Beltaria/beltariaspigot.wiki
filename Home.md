@@ -10,7 +10,7 @@ backups and boot a new build on a test server before it reaches players.
 
 ## Documentation
 
-- **[Configuration reference](Configuration)** — all 158 options in `pandaspigot.yml`,
+- **[Configuration reference](Configuration)** — all 159 options in `pandaspigot.yml`,
   with defaults and descriptions
 - **[Commands](Commands)** — the 4 commands this fork adds
 - **[Javadoc](https://beltaria.github.io/beltariaspigot/beltariaspigot-api/latest/)** — the plugin API
