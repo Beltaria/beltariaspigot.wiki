@@ -9,7 +9,7 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 ## Contents
 
 - [Top level](#top-level) — 9 options
-- [`asyncChunks`](#asyncchunks) — 5 options
+- [`asyncChunks`](#asyncchunks) — 6 options
 - [`asyncEntityTracker`](#asyncentitytracker) — 4 options
 - [`asyncPathfinding`](#asyncpathfinding) — 6 options
 - [`books`](#books) — 3 options
@@ -206,6 +206,23 @@ original single-thread behaviour; half the CPU cores is a good value for
 /fillworld pre-generation runs. Clamped to 1..16. Worlds with a plugin
 ChunkGenerator or FLAT/DEBUG generators effectively stay at 1 (their shape
 passes serialize on the generation lock). Default: 1
+
+
+### `asyncChunks.decoration`
+
+`boolean` · default `false`
+
+Decorate new terrain off the main thread as well: trees, ores, lakes, dungeons,
+structures, the animal spawn pass - everything vanilla runs on the main thread
+once a chunk's neighbours exist. A freshly shaped chunk is held back from the
+world while one 'Beltaria Chunk Decoration' thread per world decorates it and its
+neighbours together, and is installed - with its Bukkit populators, events and
+entity spawns - only once everything that writes into it has run. Output matches
+the main-thread pass except that decoration never generates a neighbour it reaches
+into (the cascade): a feature that crosses past the chunks around its own window
+is clipped there. Requires generation on a generation thread and chunks.useStarlight
+for the world; worlds without either keep decorating on the main thread. Chunks a
+plugin demands synchronously are decorated on the main thread as before. Default: false
 
 
 ### `asyncChunks.debugChecks`

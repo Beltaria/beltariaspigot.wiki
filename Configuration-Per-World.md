@@ -15,6 +15,7 @@ Server-wide settings live in the [global reference](Configuration-Global).
 
 - [Top level](#top-level) — 6 options
 - [`worlds.<world>.hoppers`](#worldsworldhoppers) — 1 option
+- [`worlds.<world>.worldgen`](#worldsworldworldgen) — 3 options
 
 ## Larger sections
 
@@ -133,3 +134,51 @@ vanilla once space appears, which can nudge tick-exact sorting contraptions;
 paper.yml's use-hopper-check is the older, off-by-default form of the same idea
 and is unaffected by this option.
 Default: true (deviates from vanilla; Paper ships cooldown-when-full on)
+
+
+## `worlds.<world>.worldgen`
+
+World generation settings that go beyond the generator's own options.
+
+
+## `worldgen.secretSeeds`
+
+Derive what is placed on the terrain from a per-world secret instead of the
+world seed. Vanilla seeds every decoration and structure RNG from the seed with
+reversible arithmetic, so a player who can see enough generated terrain - a dungeon
+floor, a tall-grass field, a few temples - can compute the seed and, from it, every
+ore vein and structure in the world. Nothing to do with x-ray: it walks straight to
+coordinates. With a domain enabled here, its seeds come from a keyed hash of a
+64-bit secret created with the world (stored in level.dat, never printed by /seed),
+and no amount of terrain lets anyone run that backwards. Terrain shape, caves and
+biomes stay on the world seed, so a chosen seed still gives its landscape.
+The trade: for the same seed, layouts no longer match vanilla, so seed-map tools
+misplace structures, and pasting the seed into another server gives different ores.
+Chunks already generated keep their old layout; only new chunks change, so enable
+this BEFORE pre-generating a map. All off by default.
+
+### `worldgen.secretSeeds.decoration`
+
+`boolean` · default `false`
+
+Decoration: ores, trees, grass and flowers, lakes, dungeons, the mob spawn pass,
+plugin block populators, and the nether's own decoration. Each feature also gets
+its own RNG state per chunk, so a cracked grass pattern no longer gives away the
+chunk's ores the way 1.8's single decoration sequence does. Default: false
+
+
+### `worldgen.secretSeeds.structures`
+
+`boolean` · default `false`
+
+Structure placement: villages, temples, mineshafts, monuments, strongholds and
+nether fortresses. Spigot's seed-village and seed-feature salts still apply; they
+are mixed in as part of the hash. Default: false
+
+
+### `worldgen.secretSeeds.slimeChunks`
+
+`boolean` · default `false`
+
+Slime chunks. Moves every slime chunk in the world, so existing slime farms stop
+working - only turn this on for a fresh world. Default: false
