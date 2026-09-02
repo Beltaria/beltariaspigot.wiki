@@ -15,7 +15,6 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 - [`books`](#books) — 3 options
 - [`chunkPacketCache`](#chunkpacketcache) — 1 option
 - [`combat`](#combat) — 6 options
-- [`movement`](#movement) — 4 options
 - [`playerOcclusion`](#playerocclusion) — 1 option
 - [`pregen`](#pregen) — 3 options
 - [`watchdog`](#watchdog) — 2 options
@@ -23,6 +22,7 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 ## Larger sections
 
 - [`connection`](Configuration-Global-Connection) — 8 options
+- [`movement`](Configuration-Global-Movement) — 11 options
 
 ## Top level
 
@@ -525,82 +525,6 @@ modifiers that Speed, Slowness and Health Boost attach, so those three levels re
 readable. Note also that a scoreboard health
 objective in belowName or the player list broadcasts health by design, through a
 different packet this does not touch - check your plugins before relying on this.
-Default: false (vanilla behaviour)
-
-
-## `movement`
-
-Server-side validation of where a client claims to be.
-
-
-### `movement.verticalDesyncTolerance`
-
-`decimal` · default `0`
-
-How far, in blocks, a player's claimed height may differ from the height the server's
-own collision resolution produced before the move counts as "moved wrongly". 1.8 ships
-this test as "if (d12 > -0.5 || d12 < 0.5)", which is true for every number, so the
-vertical part of the check has never actually run: a player below a floor can claim to
-be standing above it and be believed. The horizontal components were always checked.
-0 or less keeps 1.8 behaviour: the check stays off. To enable it, 0.75 stays above the
-0.6 block step height, because a player walking up a slab can resolve the step slightly
-differently from the server and rubber-banding stairs would be worse than the exploit;
-0.5 is what vanilla appears to have intended.
-Default: 0 (vanilla behaviour)
-
-
-### `movement.validateWhileStuck`
-
-`boolean` · default `false`
-
-Keep validating movement for a player who is already inside a block. Vanilla skips
-the entire setback - both the "moved wrongly" and the "ended up inside a block" tests -
-whenever the player was intersecting a block before the move, so that someone embedded
-in terrain is not rubber-banded forever. The side effect is that being inside any block
-at all turns the server's wall check off and the client is believed wherever it says it
-is, which is what both the ender pearl and the boat routes into a claimed base rely on.
-With this enabled the "moved wrongly" test still applies while stuck. Escaping is not
-affected: a block already overlapping a player does not resist their movement, so the
-server agrees with the client and lets them out. A wall they are not yet inside does
-resist, and that is the case this stops.
-Default: false (vanilla behaviour)
-
-
-### `movement.maxPacketsPerTick`
-
-`integer` · default `0`
-
-Most movement packets a single player may have handled in one server tick before the
-rest of that tick's are dropped and the player is resynced. A client that freezes its
-own socket without closing it is not disconnected - nothing times out for 30 seconds -
-so it can move around locally and then release the whole queue at once. The main thread
-drains its task queue to empty every tick, so all of it is handled with no tick in
-between, and the per-packet distance limits are all satisfied because a long path
-replayed as many short steps is short at every step.
-Off by default. A server that hitches for a second produces the same shape - a queue
-that built up while nothing was processed - and counting packets cannot tell the two
-apart, so enabling this trades a rubber-band for everyone during a lag spike. It is also
-not what keeps anyone out of a base: a burst that must satisfy the collision checks at
-every step cannot cross a wall however fast it arrives. Enable it to bound how far a
-player can travel in a single tick.
-A normal client sends one or two per tick; 40 is about two seconds of ordinary movement.
-0 or less disables the check. Default: 0
-See also keep-alive-timeout-seconds, which bounds how long the freeze itself can last.
-
-
-### `movement.enderPearlSafeLanding`
-
-`boolean` · default `false`
-
-Refuse an ender pearl teleport that would leave the player inside a solid block.
-1.8 teleports the thrower to the pearl's own position, and a pearl is a 0.25 cube while
-a player is 0.6 x 1.8: a gap the pearl passes through often does not fit the player. The
-server has no push-out for a player stuck in a block - instead the stuck state disables
-the movement handler's wall check, after which the client is believed wherever it says
-it is. That is how a pearl thrown at the underside of a claimed base puts the thrower
-inside it. When the landing is blocked the pearl is still consumed and the player simply
-does not move.
-This also refuses pearls that 1.8 players legitimately throw to stick inside a wall.
 Default: false (vanilla behaviour)
 
 

@@ -7,6 +7,7 @@
 - [Overview](Configuration)
 - [Global](Configuration-Global)
   - [Connection](Configuration-Global-Connection)
+  - [Movement](Configuration-Global-Movement)
 - [Per-world](Configuration-Per-World)
   - [Anti Xray](Configuration-World-Anti-Xray)
   - [Chunks](Configuration-World-Chunks)
