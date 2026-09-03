@@ -33,7 +33,7 @@ Everything else ships with vanilla behaviour.
 | `trackPluginScoreboards` | Global | `false` |
 | `betterSpawnProtection` | Global | `true` |
 | `asyncPlayerFileWrites` | Global | `true` |
-| `combat.lagCompensation` | Global | `true` |
+| `lagCompensation` | Global | `true` |
 | `timeUpdateFrequency` | Per-world | `100` |
 | `entities.optimizeLiquidExplosions` | Per-world | `true` |
 | `hoppers.cooldownWhenFull` | Per-world | `true` |

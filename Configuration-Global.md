@@ -8,13 +8,13 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 
 ## Contents
 
-- [Top level](#top-level) — 9 options
+- [Top level](#top-level) — 10 options
 - [`asyncChunks`](#asyncchunks) — 6 options
 - [`asyncEntityTracker`](#asyncentitytracker) — 4 options
 - [`asyncPathfinding`](#asyncpathfinding) — 6 options
 - [`books`](#books) — 3 options
 - [`chunkPacketCache`](#chunkpacketcache) — 1 option
-- [`combat`](#combat) — 6 options
+- [`combat`](#combat) — 5 options
 - [`playerOcclusion`](#playerocclusion) — 1 option
 - [`pregen`](#pregen) — 3 options
 - [`watchdog`](#watchdog) — 2 options
@@ -159,6 +159,17 @@ saving. Default: -1
 Most players written in one tick by the incremental saver. -1 picks automatically:
 20 when the resolved rate is 100 ticks or less, otherwise 10 (Paper's rule).
 Default: -1
+
+
+### `lagCompensation`
+
+`boolean` · default `true`
+
+Measure block breaking and eating/drinking against wall clock rather than against the
+tick counter, so they still take the time the client expects when the server falls
+behind. Turn it off to time both in server ticks, as vanilla does - worth knowing if
+you run an anti-cheat that compares elapsed server ticks against expected dig time.
+Default: true (deviates from vanilla; Paper applies this unconditionally)
 
 
 ## `asyncChunks`
@@ -440,17 +451,6 @@ Stop the Punch enchantment being obtainable, the same way as knockback above: no
 enchanting table offer, no loot, no villager trade. A Punch bow that already exists
 still fires arrows with the extra knockback.
 Default: false (vanilla behaviour)
-
-
-### `combat.lagCompensation`
-
-`boolean` · default `true`
-
-Measure block breaking and eating/drinking against wall clock rather than against the
-tick counter, so they still take the time the client expects when the server falls
-behind. Turn it off to time both in server ticks, as vanilla does - worth knowing if
-you run an anti-cheat that compares elapsed server ticks against expected dig time.
-Default: true (deviates from vanilla; Paper applies this unconditionally)
 
 
 ### `combat.disableFishingRodPlayerCombat`
