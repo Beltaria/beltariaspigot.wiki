@@ -22,7 +22,7 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 ## Larger sections
 
 - [`connection`](Configuration-Global-Connection) — 8 options
-- [`movement`](Configuration-Global-Movement) — 11 options
+- [`movement`](Configuration-Global-Movement) — 12 options
 
 ## Top level
 

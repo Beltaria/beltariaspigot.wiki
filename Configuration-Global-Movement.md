@@ -2,7 +2,7 @@
 
 Server-side validation of where a client claims to be.
 
-11 options. Part of the [configuration reference](Configuration).
+12 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -143,6 +143,16 @@ is resynced anyway. Default: 3.0
 `integer` · default `100`
 
 Window for the height allowance, in ticks. Default: 100
+
+
+### `movement.silentClientPhysics.teleportGraceTicks`
+
+`integer` · default `100`
+
+Ticks after a server teleport (a plugin's /tp, a respawn, a world change) before the
+server may take over again. The client goes quiet while it loads the chunks it landed
+in, and its positions from before the teleport say nothing about its velocity after it.
+Default: 100
 
 
 ### `movement.silentClientPhysics.logResyncs`
