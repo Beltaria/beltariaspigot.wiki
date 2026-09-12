@@ -2,7 +2,7 @@
 
 Chunk loading, saving, ticking and lighting for this world.
 
-10 options. Part of the [configuration reference](Configuration).
+11 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -62,6 +62,34 @@ Most chunks written per tick by the incremental saver. Raise it only if chunks
 fall behind their interval on a world with a huge resident chunk count (the
 default sustains 24 * ticks-per.autosave chunk saves per period - 144000 at the
 defaults). 0 or less stops chunk auto-saving entirely. Default: 24
+
+
+### `chunks.neverSaveEntitiesWithMetadata`
+
+`java.util.List<String>` · default `—`
+
+Bukkit metadata keys that keep an entity out of the chunk file. An entity carrying
+any of these keys still lives, ticks and is seen by players; it is simply skipped
+when its chunk is written, so it can never be left behind on disk.
+This exists for plugins that spawn entities they respawn themselves - shopkeepers,
+NPCs, holograms. 1.8 has no per-entity 'do not save' flag, so their only defence is
+to remove their entities while the world is being saved and put them back a tick
+later. That defence assumes the whole save happens inside that one tick, which is
+true of the vanilla burst and not of incremental saving: chunks are written a few
+per tick across the whole interval above, on ticks where those entities are back in
+the world. The copy that reaches the file is loaded again on the next start, beside
+the one the plugin spawns itself - one villager becomes two.
+Shopkeepers tags every shop entity with the metadata key 'shopkeeper', so listing
+that key is the whole fix for it, with nothing to change in the plugin:
+    neverSaveEntitiesWithMetadata:
+      - shopkeeper
+Keys are matched exactly, case-sensitively, and are read on every chunk save, so
+/beltariareload applies a change at once. A plugin can do the same thing one entity
+at a time through Entity#setPersistent(false); both are consulted.
+This only stops new writes: an entity already in the file stays there until it is
+removed in game. Write it as a list, with the entries indented under the key - the
+parser rejects a list written at the same indentation as its key.
+Empty by default (vanilla behaviour).
 
 
 ### `chunks.tickDistance`

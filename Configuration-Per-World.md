@@ -20,7 +20,7 @@ Server-wide settings live in the [global reference](Configuration-Global).
 ## Larger sections
 
 - [`worlds.<world>.antiXray`](Configuration-World-Anti-Xray) — 12 options
-- [`worlds.<world>.chunks`](Configuration-World-Chunks) — 10 options
+- [`worlds.<world>.chunks`](Configuration-World-Chunks) — 11 options
 - [`worlds.<world>.combat`](Configuration-World-Combat) — 42 options
 - [`worlds.<world>.entities`](Configuration-World-Entities) — 14 options
 - [`worlds.<world>.mobAi`](Configuration-World-Mob-AI) — 12 options
