@@ -2,7 +2,7 @@
 
 Chunk loading, saving, ticking and lighting for this world.
 
-11 options. Part of the [configuration reference](Configuration).
+12 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -135,6 +135,17 @@ When disabled, uses PandaSpigot's chunk ticking implementation based on
 the vanilla 1.9 algorithm, which more closely matches vanilla 1.8/1.9
 behaviour while still providing performance optimizations.
 Default: false
+
+
+### `chunks.generationThreads`
+
+`integer` · default `-1`
+
+Generation threads for THIS world. -1 inherits asyncChunks.generationThreads, the
+global default. The pool is built once per world, so three worlds at a global 8
+are 24 threads; give the nether and the end 1 here and leave the overworld on the
+global value. Clamped to 1..16. Read once when the world is built - needs a
+restart. Default: -1
 
 
 ### `chunks.maxAsyncInstallsPerTick`

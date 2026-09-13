@@ -210,13 +210,16 @@ runs on the main thread; loading stays asynchronous either way.
 
 `integer` · default `1`
 
-Generation threads per world. Each thread shapes chunks on its own copy of
-the world's generator, producing byte-identical terrain regardless of the
-count; only structure-start creation serializes between them. 1 preserves the
-original single-thread behaviour; half the CPU cores is a good value for
-/fillworld pre-generation runs. Clamped to 1..16. Worlds with a plugin
-ChunkGenerator or FLAT/DEBUG generators effectively stay at 1 (their shape
-passes serialize on the generation lock). Default: 1
+Generation threads per world - the default for EVERY world, each of which builds
+its own pool; a world's chunks.generationThreads under worlds.<name> overrides it
+(three worlds at 8 here are 24 threads unless the nether and the end are set to 1
+there). Each thread shapes chunks on its own copy of the world's generator,
+producing byte-identical terrain regardless of the count; only structure-start
+creation serializes between them. 1 preserves the original single-thread
+behaviour; half the CPU cores is a good value for /fillworld pre-generation runs.
+Clamped to 1..16. Worlds with a plugin ChunkGenerator or FLAT/DEBUG generators
+effectively stay at 1 (their shape passes serialize on the generation lock).
+Default: 1
 
 
 ### `asyncChunks.decoration`
