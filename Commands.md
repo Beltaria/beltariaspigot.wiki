@@ -30,7 +30,7 @@ Per-tick durations, which TPS averages away.
 Pre-generates chunks around a point, off the main thread, at bounded memory.
 
 ```
-/fillworld <world> <radiusChunks> [centerChunkX centerChunkZ] | /fillworld stop <world> | /fillworld status
+/fillworld <world> <radiusBlocks> [centerX centerZ] | /fillworld stop <world> | /fillworld status
 ```
 
 **Permission:** `beltaria.command.fillworld`
