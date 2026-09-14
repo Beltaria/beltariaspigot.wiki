@@ -2,7 +2,7 @@
 
 Everything PvP: reach, timing, knockback, sprint and projectiles.
 
-42 options. Part of the [configuration reference](Configuration).
+41 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -112,21 +112,6 @@ cancelled toggle-sprint event, a real speed change from a potion - still goes
 through. Other players always see the normal packets. Works with or without
 desyncFreeSprintReset; combine both for the full fix.
 Default: false (vanilla behaviour)
-
-
-### `combat.flushKnockbackImmediately`
-
-`boolean` · default `false`
-
-Flush the victim's connection the moment their knockback velocity packet is
-written, instead of leaving it for the end-of-tick consolidated flush, so the packet
-reaches the client by the remainder of that pass earlier. Only the victim's own
-connection is flushed early; every other viewer keeps the batched flush.
-This only affects packets written while flushing is held back - the entity tracker's
-pass, which is where projectile and explosion knockback is sent. A melee hit is
-handled inside its own packet, outside any such window, so its velocity packet has
-already gone out with the write and there is nothing left to advance.
-Default: false (batched, as before)
 
 
 ### `combat.projectilesHitIntersectingTargets`
