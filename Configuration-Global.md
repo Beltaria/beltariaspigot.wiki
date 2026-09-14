@@ -15,8 +15,11 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 - [`books`](#books) — 3 options
 - [`chunkPacketCache`](#chunkpacketcache) — 1 option
 - [`combat`](#combat) — 5 options
+- [`movedPlayerScan`](#movedplayerscan) — 2 options
 - [`playerOcclusion`](#playerocclusion) — 1 option
 - [`pregen`](#pregen) — 3 options
+- [`randomTick`](#randomtick) — 2 options
+- [`tickWorkers`](#tickworkers) — 1 option
 - [`watchdog`](#watchdog) — 2 options
 
 ## Larger sections
@@ -531,6 +534,32 @@ different packet this does not touch - check your plugins before relying on this
 Default: false (vanilla behaviour)
 
 
+## `movedPlayerScan`
+
+The candidate scan of the entity tracker's moved-player pass, on the tickWorkers
+pool. For every player that moved far enough to rescan, the tracker walks every chunk
+within tracking range looking for entities to start showing them - nearly all reading,
+~3 ms/tick of the main thread at 600 spread-out players, for ~0.1 ms of actual adds.
+With this on, the walk runs on the workers while the main thread does the tracker's
+entry loop, and only the adds run on main, each re-checked there.
+
+
+### `movedPlayerScan.enabled`
+
+`boolean` · default `false`
+
+Master switch. Read every tick, so /breload flips it live.
+
+
+### `movedPlayerScan.minPlayers`
+
+`integer` · default `4`
+
+Fan out only when at least this many players will rescan this tick, one worker
+range per that many players (never more ranges than the pool has threads); below
+it the synchronous walk runs. Default: 4
+
+
 ## `playerOcclusion`
 
 The worker pool behind the per-world antiXray section - both halves of it, the
@@ -585,6 +614,50 @@ automatically when generationThreads > 1. Default: 8
 Max on-disk existence probes per tick when skipping already-generated
 chunks. A probe is a cached region-header read on the main thread.
 Default: 200
+
+
+## `randomTick`
+
+The random block tick pass, gathered on the tickWorkers pool. Per tick the server
+walks every chunk in tick range of a player and rolls randomTickSpeed positions per
+non-empty section; nearly all of that is READING (the player-range test, the rolls,
+the section reads - ~13 ms/tick of the main thread at 600 spread-out players) against
+~1 ms for the block effects. With this on, the reading fans out while the main thread
+waits, and only the effects run on main, each against a fresh re-read of its block.
+
+
+### `randomTick.enabled`
+
+`boolean` · default `false`
+
+Master switch. Read every tick, so /breload flips it live.
+
+
+### `randomTick.minChunksPerThread`
+
+`integer` · default `512`
+
+The pass only fans out when the tick list holds at least this many chunks per
+worker it would use; below that the handoff costs more than it saves and the
+synchronous pass runs instead. Default: 512
+
+
+## `tickWorkers`
+
+The worker pool behind the main thread's parked fan-outs (randomTick below, and the
+entity activation scan). Each of those passes reads a lot and applies a little: the
+reading fans out over this pool while the main thread waits on the join, then the
+result is applied on main. Because main is parked - never overlapped - the passes can
+never run at the same time, so one pool serves all of them and this is its single width.
+
+
+### `tickWorkers.threads`
+
+`integer` · default `-1`
+
+Pool size. -1 = automatic (a quarter of the CPU cores, at least 1, at most 4).
+Explicit values are clamped to 1..8. Read once: the pool is built on first use and
+never resized, so a change needs a restart (/breload reports it).
 
 
 ## `watchdog`
