@@ -73,3 +73,7 @@ the ability of plugins to log the IP addresses of players.
 Limits incoming packets from players. See Paper's documentation for more info:
 https://docs.papermc.io/paper/reference/paper-global-configuration#packet-limiter
 (note that "max-packet-rate" is renamed to "maxPacketRate")
+A fresh config also limits PacketPlayInWindowClick to 150/s averaged over 4s, dropping
+the excess without kicking - far above any client or inventory-sorting mod, and only
+there to stop a click flood being answered with a full window resend each time.
+maxPacketRate is packets per second averaged over the interval, not a count per interval.
