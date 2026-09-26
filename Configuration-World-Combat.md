@@ -2,11 +2,11 @@
 
 Everything PvP: reach, timing, knockback, sprint and projectiles.
 
-41 options. Part of the [configuration reference](Configuration).
+45 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
-Subsections: `armorDurability`, `knockback`
+Subsections: `armorDurability`, `knockback`, `splashPotions`
 
 
 ### `combat.invulnerabilityTicks`
@@ -151,6 +151,54 @@ list written at the same indentation as its key:
 A useful set on a PvP server is the six wooden fence gates plus WEB, TRIPWIRE and
 TRIPWIRE_HOOK.
 Empty by default (vanilla behaviour).
+
+
+## `combat.splashPotions`
+
+Splash potions thrown by players: self-pots that land at once, and lag
+compensation for the thrower's ping. Both off by default (vanilla behaviour).
+
+### `combat.splashPotions.instantSelfHit`
+
+`boolean` · default `false`
+
+Let a splash potion a player throws downwards hit that player on its first tick.
+In vanilla a thrown potion ignores its own thrower for its first 5 ticks, so a
+self-pot has to fall to the ground first: 2 ticks after the throw is handled, or
+about 150 ms at zero ping, and a sprinting player has already run past the spot
+and gets a weaker heal. With this on, the throw counts as a direct hit on the
+thrower - full strength, in the tick the throw is handled. Players nearby are
+splashed by distance exactly as before. Default: false (vanilla behaviour)
+
+
+### `combat.splashPotions.selfHitMinPitch`
+
+`decimal` · default `60.0`
+
+How far down (pitch, 90 = straight down) a player must be looking for a throw to
+count as a self-pot. Every throw starts inside the thrower's own hitbox, so
+without this a potion aimed at someone in front would splash on its thrower.
+Only used while instantSelfHit is on. Default: 60.0
+
+
+### `combat.splashPotions.lagCompensationMaxTicks`
+
+`integer` · default `0`
+
+Advance a splash potion thrown by a player by their one-way latency (half their
+ping) the moment it is spawned, as if the server had received the throw when the
+client made it - the same idea as the block-break lag compensation. At most this
+many ticks: 2 covers a ping of 250 ms. 0 disables it. Default: 0 (vanilla behaviour)
+
+
+### `combat.splashPotions.sendHealthAtOnce`
+
+`boolean` · default `false`
+
+Send a player splashed by a potion their new health at once. Otherwise it reaches
+them with the entity updates at the end of the tick, and as the health packet only
+on their next movement packet - a tick later. Only the players the splash affected
+get the extra packet. Default: false (vanilla behaviour)
 
 
 ### `combat.arrowKnockbackMultiplier`

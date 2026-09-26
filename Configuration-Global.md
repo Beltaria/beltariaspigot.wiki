@@ -8,7 +8,7 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 
 ## Contents
 
-- [Top level](#top-level) — 10 options
+- [Top level](#top-level) — 11 options
 - [`asyncChunks`](#asyncchunks) — 6 options
 - [`asyncEntityTracker`](#asyncentitytracker) — 4 options
 - [`asyncPathfinding`](#asyncpathfinding) — 6 options
@@ -125,6 +125,23 @@ lump. The cost is that in-game time falls behind wall-clock time by whatever was
 lost, so day/night, growth and scheduled tasks drift by that much. On a PvP server
 that is a good trade; on one where timing accuracy matters, it is not.
 Default: true (the existing behaviour)
+
+
+### `handlePacketsBetweenTicks`
+
+`boolean` · default `false`
+
+Handle the packets players send as they arrive, instead of only at the start of the
+next tick. The server runs received packets at the start of each tick and idles for the
+rest of it, so every action - a hit, a block placed, a potion thrown - waits 0 to 50 ms,
+25 on average, before anything happens. With this on, the idle time between ticks is
+used to run them, on the main thread, in arrival order, never during a tick and never
+past the moment the next tick is due. A tick therefore starts with exactly the packets
+handled that it would have handled anyway, in the same order - only their effects go
+out sooner. Modern Minecraft handles packets the same way.
+Side effect: the time spent handling packets is no longer counted in the tick, so
+MSPT (tpsbar, /mspt, spark) reads lower while the main thread does the same work.
+Default: false (vanilla behaviour)
 
 
 ### `asyncPlayerFileWrites`
