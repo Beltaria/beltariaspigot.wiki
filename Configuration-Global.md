@@ -139,8 +139,10 @@ used to run them, on the main thread, in arrival order, never during a tick and 
 past the moment the next tick is due. A tick therefore starts with exactly the packets
 handled that it would have handled anyway, in the same order - only their effects go
 out sooner. Modern Minecraft handles packets the same way.
-Side effect: the time spent handling packets is no longer counted in the tick, so
-MSPT (tpsbar, /mspt, spark) reads lower while the main thread does the same work.
+The time spent handling them is charged to the tick that follows, so /mspt and the
+tpsbar still report the main thread's whole load, and Timings lists it as 'Packets
+between ticks'. spark's profiler still samples it; only spark's tick-duration
+statistics, bounded by the tick start and end events, no longer include it.
 Default: false (vanilla behaviour)
 
 
