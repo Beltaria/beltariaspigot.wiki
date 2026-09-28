@@ -139,10 +139,14 @@ used to run them, on the main thread, in arrival order, never during a tick and 
 past the moment the next tick is due. A tick therefore starts with exactly the packets
 handled that it would have handled anyway, in the same order - only their effects go
 out sooner. Modern Minecraft handles packets the same way.
-The time spent handling them is charged to the tick that follows, so /mspt and the
+The time spent handling them is charged to the tick they follow, so /mspt and the
 tpsbar still report the main thread's whole load, and Timings lists it as 'Packets
 between ticks'. spark's profiler still samples it; only spark's tick-duration
 statistics, bounded by the tick start and end events, no longer include it.
+Everything else posted to the main thread runs in the gap the same way - async chunk
+callbacks, disconnects, a /beltariareload apply - and is counted under the same name.
+A plugin that assumes packets are handled between ServerTickStartEvent and
+ServerTickEndEvent sees them outside that bracket.
 Default: false (vanilla behaviour)
 
 
@@ -641,8 +645,12 @@ The random block tick pass, gathered on the tickWorkers pool. Per tick the serve
 walks every chunk in tick range of a player and rolls randomTickSpeed positions per
 non-empty section; nearly all of that is READING (the player-range test, the rolls,
 the section reads - ~13 ms/tick of the main thread at 600 spread-out players) against
-~1 ms for the block effects. With this on, the reading fans out while the main thread
-waits, and only the effects run on main, each against a fresh re-read of its block.
+~1 ms for the block effects. With this on, the reading runs on the workers while the
+main thread ticks entities and runs the tracker, and only the effects run on main, at
+the end of the world's tick, each against a fresh re-read of its block. Rates are
+vanilla's; the order is not: rolled blocks tick after entities, so their block changes
+reach clients one tick (50 ms) later, and a block that became ticking earlier in the
+same pass is not ticked in it.
 
 
 ### `randomTick.enabled`
@@ -656,18 +664,17 @@ Master switch. Read every tick, so /breload flips it live.
 
 `integer` · default `512`
 
-The pass only fans out when the tick list holds at least this many chunks per
-worker it would use; below that the handoff costs more than it saves and the
-synchronous pass runs instead. Default: 512
+The pass only goes to the workers when the last tick selected at least this many
+chunks per worker it would use (one range per this many, never wider than the pool);
+below that the synchronous pass runs, unchanged, and the log says so once. Default: 512
 
 
 ## `tickWorkers`
 
-The worker pool behind the main thread's parked fan-outs (randomTick below, and the
-entity activation scan). Each of those passes reads a lot and applies a little: the
-reading fans out over this pool while the main thread waits on the join, then the
-result is applied on main. Because main is parked - never overlapped - the passes can
-never run at the same time, so one pool serves all of them and this is its single width.
+The worker pool behind the tick's worker passes (randomTick below). Each of those
+passes reads a lot and applies a little: the reading runs on this pool while the main
+thread goes on with the rest of the tick, and the result is applied on main when it is
+joined. The passes share this one width and may overlap each other on it.
 
 
 ### `tickWorkers.threads`

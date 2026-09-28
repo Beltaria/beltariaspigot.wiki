@@ -2,7 +2,7 @@
 
 Everything PvP: reach, timing, knockback, sprint and projectiles.
 
-45 options. Part of the [configuration reference](Configuration).
+46 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -167,8 +167,9 @@ In vanilla a thrown potion ignores its own thrower for its first 5 ticks, so a
 self-pot has to fall to the ground first: 2 ticks after the throw is handled, or
 about 150 ms at zero ping, and a sprinting player has already run past the spot
 and gets a weaker heal. With this on, the throw counts as a direct hit on the
-thrower - full strength, in the tick the throw is handled. Players nearby are
-splashed by distance exactly as before. Default: false (vanilla behaviour)
+thrower - full strength, in the tick the throw is handled, and the splash is
+centred on the thrower's feet, where a vanilla self-pot lands, so players nearby
+are splashed by distance as before. Default: false (vanilla behaviour)
 
 
 ### `combat.splashPotions.selfHitMinPitch`
@@ -188,7 +189,10 @@ Only used while instantSelfHit is on. Default: 60.0
 Advance a splash potion thrown by a player by their one-way latency (half their
 ping) the moment it is spawned, as if the server had received the throw when the
 client made it - the same idea as the block-break lag compensation. At most this
-many ticks: 2 covers a ping of 250 ms. 0 disables it. Default: 0 (vanilla behaviour)
+many ticks: 2 is reached from a ping of 150 ms, 3 from 250 ms. Capped at ;
+0 disables it. The ping is the keep-alive round trip, which a client can inflate by
+answering late, so any client can claim the whole allowance - keep it small.
+Default: 0 (vanilla behaviour)
 
 
 ### `combat.splashPotions.sendHealthAtOnce`
@@ -199,6 +203,17 @@ Send a player splashed by a potion their new health at once. Otherwise it reache
 them with the entity updates at the end of the tick, and as the health packet only
 on their next movement packet - a tick later. Only the players the splash affected
 get the extra packet. Default: false (vanilla behaviour)
+
+
+### `combat.sendHealthOnDamage`
+
+`boolean` · default `false`
+
+Send a player who takes damage - a hit, an arrow, a fall - their new health at once.
+Otherwise it reaches them with the entity updates at the end of the tick, or as the
+health packet on their next movement packet, whichever comes first: 0 to 50 ms after
+the knockback and the hurt flash, which are sent the moment the hit is handled. Only
+the damaged player gets the extra packet. Default: false (vanilla behaviour)
 
 
 ### `combat.arrowKnockbackMultiplier`
