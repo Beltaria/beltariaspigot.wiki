@@ -2,7 +2,7 @@
 
 Everything PvP: reach, timing, knockback, sprint and projectiles.
 
-47 options. Part of the [configuration reference](Configuration).
+48 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -23,6 +23,21 @@ configured differently and after /beltariareload - so a plugin calling
 setMaximumNoDamageTicks or setNoDamageTicks afterwards keeps the last word.
 -1 keeps vanilla's 20; a player arriving from a world with another value, or still
 carrying one after a reload, gets 20 back. Default: -1 (vanilla behaviour)
+
+
+### `combat.deterministicProtection`
+
+`boolean`, default `false`
+
+Take the average of the Protection roll instead of rolling it. Vanilla rolls the
+protection points of the whole armour set afresh on every hit: a full Protection IV set
+takes between 40 % and 80 % less damage from one hit to the next, 60 % on average, so
+two identical fights can end differently for no reason a player can act on. With this
+on every hit takes the average - 60 % less for that set - so the protection is the same
+over any number of hits and no single hit is a lottery. Applies to players and mobs
+alike, to every kind of protection the roll covers; the armour points, Resistance and
+the specific enchantments (fire, blast, projectile) are unchanged.
+Default: false (vanilla behaviour)
 
 
 ### `combat.maxHitRewindTicks`
