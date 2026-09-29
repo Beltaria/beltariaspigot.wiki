@@ -22,12 +22,17 @@ Stop sending players that a client provably cannot see, so ESP has nothing to dr
 The server ray-traces line of sight between every pair of nearby players, off
 the main thread, and withholds a player from a client only once every sightline is
 PROVEN blocked by full opaque blocks. A wallhack then has nothing to render: the
-hidden player was never sent.
+hidden player was never sent. The sightlines go to the target's eye - whoever
+looks or shoots out through an opening has their eye in it - and to the center,
+face centers and corners of their inflated hitbox.
 The engine only ever errs toward visible. Glass, stairs, slabs, fences and liquids
-all count see-through, an unloaded section counts see-through, and a stale trace
-keeps the player shown - because a false hide is a player you can legitimately see
-who is not on your screen, which loses fights, while a false show merely lets ESP
-glimpse someone who was nearly visible anyway.
+all count see-through, an unloaded section counts see-through, and a hidden player
+is shown again the moment the trace no longer describes where the two stand: a
+verdict over a second old, a target moved further than expandBox (a pearl, a
+knockback, a fall), a viewer moved further than twice that. Two players who hit
+each other are not hidden from each other for five seconds. A false hide is a
+player you can legitimately see who is not on your screen, which loses fights,
+while a false show merely lets ESP glimpse someone who was nearly visible anyway.
 What remains audible or visible regardless: effects of things a hidden player DOES
 to the world - an opening door, a placed block - which the viewer sees change
 anyway, and their tab-list entry: existence, not position.
@@ -78,7 +83,8 @@ removes legitimate information. The pop-in risk is largest: a peek across a near
 corner sweeps the screen far faster than the same movement at distance, so the
 expandBox pre-reveal has the least room to absorb it exactly where a mistake is
 most visible.
-0 culls at any range. Default: 8.0
+Never less than the attack reach plus a block (7 with the default 6-block reach):
+a player who can hit you from where they stand is never hidden from you. Default: 8.0
 
 
 ### `antiXray.hidePlayersBehindWalls.hideDelayTicks`

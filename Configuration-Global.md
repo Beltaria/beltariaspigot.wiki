@@ -497,8 +497,9 @@ adds a second pull, this time toward whoever cast it. Between them that is the r
 is used in 1.8 PvP.
 Mobs are not affected either way - a rod still hits and reels those in as vanilla.
 A player the rod could not have hit anyway is not hooked either: creative and otherwise
-invulnerable players, everyone in a world with pvp off, and team-mates with friendly
-fire off. Since no damage event is fired, a plugin that vetoes one no longer keeps a
+invulnerable players, a player just respawned or dead, one still inside the hurt window
+of the last hit, everyone in a world with pvp off, and team-mates with friendly fire
+off. Since no damage event is fired, a plugin that vetoes one no longer keeps a
 player un-hooked - use ProjectileCollideEvent for that.
 Default: false (vanilla behaviour)
 
@@ -512,11 +513,13 @@ decides "start eating/blocking" against its own inventory before the server has
 acknowledged a drop, so pressing drop while beginning to eat or block sends a use for
 a stack the server has already thrown away. Acting on that stale use is what produces
 the stuck-eating and phantom-blocking desyncs.
-Two things must both hold: the drop landed within a tick, and the held stack the client
-declared in the use packet disagrees with the one the server actually holds. The second
-test is what keeps this from swallowing legitimate actions - a player dropping items
-while using something unrelated agrees with the server and is unaffected, including one
-holding the drop key down, who on a bare time window could never right-click at all.
+Two things must both hold: a drop (Q or Ctrl+Q) landed within a tick, and the item the
+client declared in the use packet is not the one the server holds - the whole stack
+is gone, or it is a different item. The count is not compared: the client only takes a
+dropped item off its stack when the server says so, so eating the rest of a stack right
+after dropping one works as usual. The second test is what keeps this from swallowing
+legitimate actions - including a player holding the drop key down, who on a bare time
+window could never right-click at all. Plugins never see an ignored use.
 An ignored use is answered with the authoritative held slot, so the client aborts the
 use it began locally instead of finishing an animation the server never started.
 Default: false (vanilla behaviour)
@@ -537,7 +540,8 @@ With this on, players other than the subject receive:
     as its copy of this field stays at or below zero.
   - zero absorption hearts. Nothing renders another player's absorption, while the
     real value falls by exactly the damage each hit did.
-  - effect packets with the level replaced by nonsense. The swirl colour itself is
+  - effect packets with the level replaced by nonsense and the remaining time by the
+    maximum (the real one tells level I from II). The swirl colour itself is
     sent unchanged - it is information vanilla draws, and rewriting it would change
     what players see - so which effects someone has stays readable; how strong they
     are does not.
@@ -545,7 +549,8 @@ With this on, players other than the subject receive:
     that field as durability. On everything else it is the variant - wool colour,
     potion type, skull type - and is left alone. Enchantment levels are flattened to
     one, which keeps the glint while hiding how good the gear is. Custom names and
-    dyed leather colours are untouched, since clients do render those.
+    dyed leather colours are untouched, since clients do render those. Wear alone
+    sends no packet, so the number of hits someone's armour took is not counted out.
 The subject always receives their own real values, so nothing changes for the player
 the data is about.
 This raises the cost of cheating, it does not end it: health can still be estimated

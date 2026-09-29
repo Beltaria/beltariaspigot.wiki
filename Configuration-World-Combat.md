@@ -21,7 +21,8 @@ timing. Retune your knockback settings alongside it, since hits land more often.
 Written to a player when they join, when they respawn, when they move to a world
 configured differently and after /beltariareload - so a plugin calling
 setMaximumNoDamageTicks or setNoDamageTicks afterwards keeps the last word.
--1 keeps whatever vanilla set. Default: -1 (vanilla behaviour)
+-1 keeps vanilla's 20; a player arriving from a world with another value, or still
+carrying one after a reload, gets 20 back. Default: -1 (vanilla behaviour)
 
 
 ### `combat.maxHitRewindTicks`
@@ -34,7 +35,9 @@ is the target's recent position history also tested, going back at most this man
 ticks and never further than the attacker's own ping. It can therefore only admit
 hits vanilla would reject, never reject one vanilla accepts. This deliberately
 loosens hit validation, so keep the window tight - 5 ticks covers 250ms of
-latency. Only players are rewound. 0 disables it. Default: 0 (vanilla behaviour)
+latency. The ping is the keep-alive round trip, which a client can inflate by
+answering late: this window is the most that buys. Only players are rewound.
+0 disables it. Default: 0 (vanilla behaviour)
 
 
 ### `combat.attackReachSquared`
@@ -76,8 +79,11 @@ visible. No effect while the reach caps are equal. Default: false
 
 Whether landing a hit while sprinting resets the sprint, as in vanilla. That
 reset is what makes w-tapping a skill: sprint knockback has to be re-earned before
-every hit. Setting this to false lets players keep sprinting through their hits,
-which raises sustained knockback a lot - test it before using it in production.
+every hit. Setting this to false keeps the server's sprint through a hit, which
+raises sustained knockback a lot against mobs. Against players it changes much
+less: a 1.8 client ends its own sprint when it lands a hit on a player and tells
+the server, so only hits handled before that arrives keep the bonus. Test it
+before using it in production.
 Default: true (vanilla behaviour)
 
 
@@ -212,8 +218,9 @@ get the extra packet. Default: false (vanilla behaviour)
 Send a player who takes damage - a hit, an arrow, a fall - their new health at once.
 Otherwise it reaches them with the entity updates at the end of the tick, or as the
 health packet on their next movement packet, whichever comes first: 0 to 50 ms after
-the knockback and the hurt flash, which are sent the moment the hit is handled. Only
-the damaged player gets the extra packet. Default: false (vanilla behaviour)
+the knockback and the hurt flash, which are sent the moment the hit is handled. The
+absorption hearts of a golden apple are sent at once too when the hit took some. Only
+the damaged player gets the extra packets. Default: false (vanilla behaviour)
 
 
 ### `combat.relayKnockbackMovementTicks`
@@ -236,9 +243,10 @@ Default: 0 (vanilla behaviour)
 
 `decimal`, default `1.0`
 
-Multiplies the horizontal knockback an arrow deals on hit, on top of whatever
-Punch adds. 1.0 is vanilla and 0 removes arrow knockback entirely. Applies to
-every arrow, including those fired by skeletons and dispensers. Default: 1.0
+Multiplies the extra horizontal knockback the Punch enchantment adds to an arrow
+hit. The knockback every arrow deals is not affected (knockback.projectiles.arrow
+sets that). 1.0 is vanilla and 0 removes Punch's extra push. Applies to every
+arrow, including those fired by skeletons and dispensers. Default: 1.0
 
 
 ### `combat.randomArrowTrajectory`
