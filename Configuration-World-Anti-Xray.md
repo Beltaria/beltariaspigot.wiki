@@ -6,7 +6,7 @@ main thread. The worker pool is sized globally under playerOcclusion.
 
 12 options. Part of the [configuration reference](Configuration).
 
-*Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
+*Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
 Subsections: `hidePlayersBehindWalls`, `rayTraceReveal`
 
@@ -17,7 +17,7 @@ Stop sending players that a client provably cannot see, so ESP has nothing to dr
 
 ### `antiXray.hidePlayersBehindWalls.enabled`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 The server ray-traces line of sight between every pair of nearby players, off
 the main thread, and withholds a player from a client only once every sightline is
@@ -36,7 +36,7 @@ Default: false (vanilla behaviour)
 
 ### `antiXray.hidePlayersBehindWalls.muteHiddenPlayers`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 Also withhold the sounds a hidden player makes - hurt, bow, eating and the
 other player-attributed sounds - from viewers they are hidden from. A sound packet
@@ -48,7 +48,7 @@ remain audible, as vanilla range rules would have them. Default: true
 
 ### `antiXray.hidePlayersBehindWalls.onlyWhileSneaking`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 Only hide players who are currently sneaking.
 Vanilla renders a non-sneaking player's name tag THROUGH walls - that is normal,
@@ -67,7 +67,7 @@ their name tag is information the viewer is entitled to. Default: true
 
 ### `antiXray.hidePlayersBehindWalls.minDistance`
 
-`decimal` · default `8.0`
+`decimal`, default `8.0`
 
 Closer than this many blocks, a player is never hidden, wall or no wall.
 Both halves of the trade collapse at close range. The anti-ESP value is smallest:
@@ -83,7 +83,7 @@ most visible.
 
 ### `antiXray.hidePlayersBehindWalls.hideDelayTicks`
 
-`integer` · default `20`
+`integer`, default `20`
 
 Ticks a sightline must stay blocked before the player is hidden. Revealing is
 immediate - within a tick or two of a sightline opening - but hiding waits this
@@ -94,7 +94,7 @@ anti-ESP; raise it if corner fights ever feel off. Default: 20 (one second)
 
 ### `antiXray.hidePlayersBehindWalls.expandBox`
 
-`decimal` · default `0.75`
+`decimal`, default `0.75`
 
 How far, in blocks, the target's hitbox is inflated before rays are aimed at
 its corners. This is what turns pop-in into pre-reveal: a corner-peeking player
@@ -105,7 +105,7 @@ for gameplay and weaker against ESP hugging corners. Default: 0.75
 
 ### `antiXray.hidePlayersBehindWalls.maxTraceDistance`
 
-`decimal` · default `0.0`
+`decimal`, default `0.0`
 
 Beyond this many blocks, pairs are not traced and stay always visible.
 0 covers the full tracked range, which is what you want - ESP at any tracked
@@ -115,7 +115,7 @@ crowded servers at the cost of long-range ESP working again past it. Default: 0
 
 ### `antiXray.hidePlayersBehindWalls.snapshotReuseTicks`
 
-`integer` · default `20`
+`integer`, default `20`
 
 How many ticks a viewer's chunk snapshot may be reused across trace rounds
 before it is rebuilt. The snapshot holds chunk REFERENCES, so block edits are
@@ -133,7 +133,7 @@ genuinely see back in.
 
 ### `antiXray.rayTraceReveal.enabled`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 What Spigot's own anti-xray cannot do, and this adds: Spigot only obfuscates a
 listed block when NO air touches it, so every ore in a cave wall, every chest in a
@@ -157,7 +157,7 @@ resent. Default: false
 
 ### `antiXray.rayTraceReveal.maxTraceDistance`
 
-`decimal` · default `48.0`
+`decimal`, default `48.0`
 
 How far, in blocks, sightlines are traced. Candidates beyond this stay hidden
 until approached. Larger sees ravine walls sooner and traces more. Default: 48.0
@@ -165,7 +165,7 @@ until approached. Larger sees ravine walls sooner and traces more. Default: 48.0
 
 ### `antiXray.rayTraceReveal.playersPerTick`
 
-`integer` · default `20`
+`integer`, default `20`
 
 How many players may START a trace round in one tick. Each round walks the
 chunk square around that player collecting candidates, so running every player
@@ -187,7 +187,7 @@ nothing waits longer to APPEAR once its round is done.
 
 ### `antiXray.rayTraceReveal.revealBudgetPerTick`
 
-`integer` · default `40`
+`integer`, default `40`
 
 Most candidate blocks one player's trace round will test per tick. Keeps a
 cave wall full of coal from monopolising the workers; blocks over the budget are

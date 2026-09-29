@@ -4,14 +4,14 @@ Server-side validation of where a client claims to be.
 
 12 options. Part of the [configuration reference](Configuration).
 
-*Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
+*Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
 Subsections: `silentClientPhysics`
 
 
 ### `movement.verticalDesyncTolerance`
 
-`decimal` · default `0`
+`decimal`, default `0`
 
 How far, in blocks, a player's claimed height may differ from the height the server's
 own collision resolution produced before the move counts as "moved wrongly". 1.8 ships
@@ -27,7 +27,7 @@ Default: 0 (vanilla behaviour)
 
 ### `movement.validateWhileStuck`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Keep validating movement for a player who is already inside a block. Vanilla skips
 the entire setback - both the "moved wrongly" and the "ended up inside a block" tests -
@@ -44,7 +44,7 @@ Default: false (vanilla behaviour)
 
 ### `movement.maxPacketsPerTick`
 
-`integer` · default `0`
+`integer`, default `0`
 
 Most movement packets a single player may have handled in one server tick before the
 rest of that tick's are dropped and the player is resynced. A client that freezes its
@@ -66,7 +66,7 @@ See also keep-alive-timeout-seconds, which bounds how long the freeze itself can
 
 ### `movement.enderPearlSafeLanding`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Refuse an ender pearl teleport that would leave the player inside a solid block.
 1.8 teleports the thrower to the pearl's own position, and a pearl is a 0.25 cube while
@@ -102,21 +102,21 @@ the spike. Each resync is logged so that can be measured before this goes live.
 
 ### `movement.silentClientPhysics.enabled`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Default: false (vanilla behaviour: a silent client's player does not move)
 
 
 ### `movement.silentClientPhysics.afterTicks`
 
-`integer` · default `5`
+`integer`, default `5`
 
 Silent ticks, while airborne or moving, before the server takes over. Default: 5
 
 
 ### `movement.silentClientPhysics.idleAfterTicks`
 
-`integer` · default `25`
+`integer`, default `25`
 
 Silent ticks, while standing still on the ground, before the server takes over.
 Keep it above 20, the interval an idle vanilla client reports at. Default: 25
@@ -124,7 +124,7 @@ Keep it above 20, the interval an idle vanilla client reports at. Default: 25
 
 ### `movement.silentClientPhysics.resyncDistance`
 
-`decimal` · default `1.0`
+`decimal`, default `1.0`
 
 How far, in blocks, the client's first position may be from the simulated one and still
 be accepted. Default: 1.0
@@ -132,7 +132,7 @@ be accepted. Default: 1.0
 
 ### `movement.silentClientPhysics.hoverAllowanceBlocks`
 
-`decimal` · default `3.0`
+`decimal`, default `3.0`
 
 Accepted height above the simulation, summed over hoverWindowTicks, past which the client
 is resynced anyway. Default: 3.0
@@ -140,14 +140,14 @@ is resynced anyway. Default: 3.0
 
 ### `movement.silentClientPhysics.hoverWindowTicks`
 
-`integer` · default `100`
+`integer`, default `100`
 
 Window for the height allowance, in ticks. Default: 100
 
 
 ### `movement.silentClientPhysics.teleportGraceTicks`
 
-`integer` · default `100`
+`integer`, default `100`
 
 Ticks after a server teleport (a plugin's /tp, a respawn, a world change) before the
 server may take over again. The client goes quiet while it loads the chunks it landed
@@ -157,6 +157,6 @@ Default: 100
 
 ### `movement.silentClientPhysics.logResyncs`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 Log each resync with the silence length and the distance. Default: true

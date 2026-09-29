@@ -4,19 +4,19 @@ Chunk loading, saving, ticking and lighting for this world.
 
 12 options. Part of the [configuration reference](Configuration).
 
-*Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
+*Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
 
 ### `chunks.disableSaving`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 When enabled, this option will disable saving world chunks.
 
 
 ### `chunks.unloadDelay`
 
-`integer` · default `0`
+`integer`, default `0`
 
 Delay unloading a queued chunk by this many ticks, so chunks players repeatedly
 re-cross (near spawn, arenas, borders) are not thrashed load->save->unload->reload.
@@ -26,7 +26,7 @@ starting point; verify memory behaviour before raising it. Default: 0
 
 ### `chunks.unloadEventCooldown`
 
-`integer` · default `0`
+`integer`, default `0`
 
 After a plugin cancels a chunk's ChunkUnloadEvent, do not offer that chunk for
 unload again for this many ticks. Without it, a plugin holding chunks loaded (region
@@ -40,7 +40,7 @@ Default: 0 (vanilla behaviour)
 
 ### `chunks.autoSaveInterval`
 
-`integer` · default `-1`
+`integer`, default `-1`
 
 Ticks between saves of the same chunk. Chunk auto-saving is incremental (the Paper
 model): there is no periodic burst that sweeps every loaded chunk in one tick -
@@ -56,7 +56,7 @@ option, which is inert if still present. Default: -1
 
 ### `chunks.maxAutoSaveChunksPerTick`
 
-`integer` · default `24`
+`integer`, default `24`
 
 Most chunks written per tick by the incremental saver. Raise it only if chunks
 fall behind their interval on a world with a huge resident chunk count (the
@@ -66,7 +66,7 @@ defaults). 0 or less stops chunk auto-saving entirely. Default: 24
 
 ### `chunks.neverSaveEntitiesWithMetadata`
 
-`java.util.List<String>` · default `—`
+`java.util.List<String>`, default `-`
 
 Bukkit metadata keys that keep an entity out of the chunk file. An entity carrying
 any of these keys still lives, ticks and is seen by players; it is simply skipped
@@ -94,7 +94,7 @@ Empty by default (vanilla behaviour).
 
 ### `chunks.tickDistance`
 
-`integer` · default `-1`
+`integer`, default `-1`
 
 How far from a player, in chunks, a chunk still receives random block ticks and
 the weather work that runs beside them: crop, sapling, cactus and cane growth,
@@ -124,7 +124,7 @@ behaviour)
 
 ### `chunks.useSpigotTickingSelection`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 When enabled, uses Spigot's alternative chunk ticking selection algorithm.
 This algorithm limits the number of chunks processed each tick and randomly
@@ -139,7 +139,7 @@ Default: false
 
 ### `chunks.generationThreads`
 
-`integer` · default `-1`
+`integer`, default `-1`
 
 Generation threads for THIS world. -1 inherits asyncChunks.generationThreads, the
 global default. The pool is built once per world, so three worlds at a global 8
@@ -150,7 +150,7 @@ restart. Default: -1
 
 ### `chunks.maxAsyncInstallsPerTick`
 
-`integer` · default `3`
+`integer`, default `3`
 
 With the async chunk system on, at most this many finished chunks are installed
 into this world per tick from the regular tick pump. Installing a chunk triggers
@@ -161,7 +161,7 @@ thread is actively waiting on bypass the budget. 0 = unlimited. Default: 3
 
 ### `chunks.useStarlight`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Use the Starlight lighting engine (Spottedleaf's rewrite, ported to 1.8.8 via
 Canyon and PandaSpigot PR 429) instead of the vanilla light engine.
@@ -184,7 +184,7 @@ Default: false
 
 ### `chunks.maxTileEntityNbtBytes`
 
-`integer` · default `0`
+`integer`, default `0`
 
 Skip sending a tile entity to clients when its NBT exceeds this many bytes.
 Oversized tile entity data is a 'chunk ban': every client that loads the chunk is

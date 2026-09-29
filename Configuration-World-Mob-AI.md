@@ -4,14 +4,14 @@ Mob AI: what mobs perceive, how often they think, and how far they plan.
 
 12 options. Part of the [configuration reference](Configuration).
 
-*Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
+*Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
 Subsections: `dab`
 
 
 ### `mobAi.disable`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 When enabled, entity AI will be disabled.
 This has the same effect as Spigot's "nerf-spawner-mobs" option, but applies to all entities.
@@ -19,7 +19,7 @@ This has the same effect as Spigot's "nerf-spawner-mobs" option, but applies to 
 
 ### `mobAi.senseRefreshTicks`
 
-`integer` · default `1`
+`integer`, default `1`
 
 How many ticks a mob may reuse its line-of-sight answers before re-testing them.
 Asking "can I see that?" traces a ray through the world, and vanilla discards every
@@ -35,7 +35,7 @@ validated through this. 4 is a good setting on a crowded world.
 
 ### `mobAi.throttleAggressiveTicks`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Let mobs that are chasing something take the same one-tick-in-four skip every other
 active entity already takes.
@@ -57,7 +57,7 @@ Default: false (vanilla behaviour)
 
 ### `mobAi.reduceMeleeAttackSearches`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Cut the redundant path searches the melee-attack goal runs. Two of them.
 The goal selector asks the goal "can you start?" every third tick for every mob that
@@ -78,7 +78,7 @@ Default: false (vanilla behaviour; enabling it changes only how often a search r
 
 ### `mobAi.keepMeleeAttackGoalActive`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Keep the melee-attack goal running while its target is alive and within the mob's
 home range, instead of dropping it the moment the mob runs out of path.
@@ -99,7 +99,7 @@ Default: false (vanilla behaviour)
 
 ### `mobAi.pathfindingMaxNodes`
 
-`integer` · default `0`
+`integer`, default `0`
 
 Cap how many nodes one path search may expand before it gives up and returns the
 best route it found so far.
@@ -118,7 +118,7 @@ Default: 0 (vanilla behaviour)
 
 ### `mobAi.pathfindingRange`
 
-`decimal` · default `-1.0`
+`decimal`, default `-1.0`
 
 Cap the radius a path search plans over, independently of the follow range.
 Follow range is how far a mob notices and pursues you; 1.8 reuses it as the planning
@@ -154,14 +154,14 @@ are unaffected.
 
 ### `mobAi.dab.enabled`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Master switch. Default: false (vanilla behaviour)
 
 
 ### `mobAi.dab.startDistance`
 
-`integer` · default `12`
+`integer`, default `12`
 
 Full-rate radius in blocks: mobs within it always select goals every tick.
 Default: 12
@@ -169,7 +169,7 @@ Default: 12
 
 ### `mobAi.dab.activationDistMod`
 
-`integer` · default `8`
+`integer`, default `8`
 
 Right-shift applied to the squared distance to derive the interval; smaller
 values throttle more aggressively. With the default 8, a mob 32 blocks out
@@ -178,7 +178,7 @@ re-decides every 4 ticks, 64 blocks out every 16. Default: 8
 
 ### `mobAi.dab.maxTickFreq`
 
-`integer` · default `20`
+`integer`, default `20`
 
 Interval ceiling in ticks - also what mobs outside every player's activation
 scan use. Default: 20 (once a second)
@@ -186,7 +186,7 @@ scan use. Default: 20 (once a second)
 
 ### `mobAi.dab.blacklistedTypes`
 
-`java.util.List<String>` · default `—`
+`java.util.List<String>`, default `-`
 
 Entity types excluded from the throttle, by vanilla save name (for example
 "Creeper", "Villager"). Resolved when an entity is created: editing this list

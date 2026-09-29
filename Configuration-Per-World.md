@@ -2,49 +2,38 @@
 
 Settings that can differ between worlds. They live under `worlds`:
 `worlds.default` supplies the fallback for every world, and a world name in its place
-overrides it for that world only — so `worlds.default.chunks.unloadDelay` sets it
+overrides it for that world only - so `worlds.default.chunks.unloadDelay` sets it
 everywhere and `worlds.world_nether.chunks.unloadDelay` overrides the nether.
 
 Paths below are shown relative to `worlds.<world>`.
 
 Server-wide settings live in the [global reference](Configuration-Global).
 
-*Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
+*Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
 ## Contents
 
-- [Top level](#top-level) — 6 options
-- [`worlds.<world>.hoppers`](#worldsworldhoppers) — 1 option
-- [`worlds.<world>.worldgen`](#worldsworldworldgen) — 3 options
+- [Top level](#top-level) - 5 options
+- [`worlds.<world>.hoppers`](#worldsworldhoppers) - 1 option
+- [`worlds.<world>.worldgen`](#worldsworldworldgen) - 3 options
 
 ## Larger sections
 
-- [`worlds.<world>.antiXray`](Configuration-World-Anti-Xray) — 12 options
-- [`worlds.<world>.chunks`](Configuration-World-Chunks) — 12 options
-- [`worlds.<world>.combat`](Configuration-World-Combat) — 46 options
-- [`worlds.<world>.entities`](Configuration-World-Entities) — 14 options
-- [`worlds.<world>.mobAi`](Configuration-World-Mob-AI) — 12 options
-- [`worlds.<world>.oreMultipliers`](Configuration-World-Ore-Multipliers) — 10 options
+- [`worlds.<world>.antiXray`](Configuration-World-Anti-Xray) - 12 options
+- [`worlds.<world>.chunks`](Configuration-World-Chunks) - 12 options
+- [`worlds.<world>.combat`](Configuration-World-Combat) - 47 options
+- [`worlds.<world>.entities`](Configuration-World-Entities) - 14 options
+- [`worlds.<world>.mobAi`](Configuration-World-Mob-AI) - 12 options
+- [`worlds.<world>.oreMultipliers`](Configuration-World-Ore-Multipliers) - 10 options
 
 ## Top level
 
 Options that sit directly at `worlds.<world>`.
 
 
-### `timeUpdateFrequency`
-
-`integer` · default `100`
-
-How many ticks in between sending time updates to players?
-The vanilla option is 20 (every second), but PandaSpigot sets the default
-to 100 (every 5 seconds). You would probably be fine setting this even
-higher, unless you're constantly changing the time, or the server is lagging.
-Default: 100 (deviates from vanilla; PandaSpigot's default)
-
-
 ### `smoothTeleportation`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 This option makes it so that when players are teleported to a location
 with the same rotation they currently have, the server will send a special
@@ -56,7 +45,7 @@ With this option enabled, they will be able to move their head just like normal.
 
 ### `disablePlayerData`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 When enabled, this option disables reading and writing player data such as:
 - Position
@@ -66,7 +55,7 @@ When enabled, this option disables reading and writing player data such as:
 
 ### `redstoneImplementation`
 
-`RedstoneImplementation` · default `RedstoneImplementation.VANILLA`
+`RedstoneImplementation`, default `RedstoneImplementation.VANILLA`
 
 Which redstone dust algorithm to use.
   VANILLA          - stock 1.8 behaviour (recursive re-scan of the wire network).
@@ -85,7 +74,7 @@ Default: VANILLA
 
 ### `playerTrackingInterval`
 
-`integer` · default `0`
+`integer`, default `0`
 
 How often, in ticks, a player's movement is re-sent to the clients tracking them.
 Vanilla uses 2; 1 sends every tick, which visibly smooths opponents in PvP because
@@ -97,7 +86,7 @@ on rejoin or world change. 0 or less keeps vanilla. Default: 0 (vanilla behaviou
 
 ### `moveEventMode`
 
-`MoveEventMode` · default `MoveEventMode.VANILLA`
+`MoveEventMode`, default `MoveEventMode.VANILLA`
 
 What a movement packet must change before PlayerMoveEvent fires.
   VANILLA  - stock behaviour: position moved more than 1/16 of a block, or the
@@ -123,7 +112,7 @@ Hopper transfer behaviour.
 
 ### `hoppers.cooldownWhenFull`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 When a hopper attempts a transfer and moves nothing - its destination cannot
 take the items, or what it tried to pull would not fit - it goes on its normal
@@ -159,7 +148,7 @@ this BEFORE pre-generating a map. All off by default.
 
 ### `worldgen.secretSeeds.decoration`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Decoration: ores, trees, grass and flowers, lakes, dungeons, the mob spawn pass,
 plugin block populators, and the nether's own decoration. Each feature also gets
@@ -169,7 +158,7 @@ chunk's ores the way 1.8's single decoration sequence does. Default: false
 
 ### `worldgen.secretSeeds.structures`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Structure placement: villages, temples, mineshafts, monuments, strongholds and
 nether fortresses. Spigot's seed-village and seed-feature salts still apply; they
@@ -178,7 +167,7 @@ are mixed in as part of the hash. Default: false
 
 ### `worldgen.secretSeeds.slimeChunks`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Slime chunks. Moves every slime chunk in the world, so existing slime farms stop
 working - only turn this on for a fresh world. Default: false

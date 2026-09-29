@@ -2,16 +2,16 @@
 
 Everything PvP: reach, timing, knockback, sprint and projectiles.
 
-46 options. Part of the [configuration reference](Configuration).
+47 options. Part of the [configuration reference](Configuration).
 
-*Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
+*Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
 Subsections: `armorDurability`, `knockback`, `splashPotions`
 
 
 ### `combat.invulnerabilityTicks`
 
-`integer` · default `-1`
+`integer`, default `-1`
 
 How many ticks a player stays invulnerable after taking a hit. Vanilla is 20 (half
 a second) and it is what caps the hit rate of 1.8 combat: the counter also gates the
@@ -26,7 +26,7 @@ setMaximumNoDamageTicks or setNoDamageTicks afterwards keeps the last word.
 
 ### `combat.maxHitRewindTicks`
 
-`integer` · default `0`
+`integer`, default `0`
 
 Compensate for attacker latency when validating attack reach. The target's
 current position is checked first, exactly as vanilla does; only when that fails
@@ -39,7 +39,7 @@ latency. Only players are rewound. 0 disables it. Default: 0 (vanilla behaviour)
 
 ### `combat.attackReachSquared`
 
-`decimal` · default `36.0`
+`decimal`, default `36.0`
 
 Maximum SQUARED distance at which an attack packet on an entity is accepted.
 36.0 = 6 blocks, the vanilla with-line-of-sight cap. This is the server-side
@@ -48,7 +48,7 @@ acceptance test only - it does not extend how far the client can aim.
 
 ### `combat.attackReachWithoutLosSquared`
 
-`decimal` · default `36.0`
+`decimal`, default `36.0`
 
 The cap used instead when the attacker has NO line of sight to the target.
 Vanilla uses 9.0 (3 blocks); PandaSpigot's GH-244 hit-registration fix removed the
@@ -62,7 +62,7 @@ Default: 36.0 (deviates from vanilla; PandaSpigot's GH-244 default)
 
 ### `combat.threeRayLineOfSight`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 When the no-line-of-sight nerf is active, test sight with three rays (head, 2/3
 and 1/3 of the target's height, any clear ray passes) instead of vanilla's single
@@ -72,7 +72,7 @@ visible. No effect while the reach caps are equal. Default: false
 
 ### `combat.sprintResetOnHit`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 Whether landing a hit while sprinting resets the sprint, as in vanilla. That
 reset is what makes w-tapping a skill: sprint knockback has to be re-earned before
@@ -83,7 +83,7 @@ Default: true (vanilla behaviour)
 
 ### `combat.desyncFreeSprintReset`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Changes HOW sprintResetOnHit resets the sprint. Vanilla's reset
 (setSprinting(false)) also rewrites the sprint bit the client sees, which is what
@@ -97,7 +97,7 @@ Only meaningful while sprintResetOnHit is true. Default: false (vanilla behaviou
 
 ### `combat.suppressSprintEchoes`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Stop echoing a player's own sprint state back at them. The client resets its own
 sprint on every landed knockback hit and reports the stop+start to the server, and
@@ -116,7 +116,7 @@ Default: false (vanilla behaviour)
 
 ### `combat.projectilesHitIntersectingTargets`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Make a thrown projectile (potion, snowball, egg, pearl - anything using the
 projectile sweep) hit a target whose hitbox it is already inside. The swept-ray
@@ -128,7 +128,7 @@ Default: false (vanilla behaviour)
 
 ### `combat.projectilePassThroughBlocks`
 
-`java.util.List<String>` · default `—`
+`java.util.List<String>`, default `-`
 
 Blocks that thrown projectiles pass through instead of landing on, keyed by Bukkit
 material name.
@@ -160,7 +160,7 @@ compensation for the thrower's ping. Both off by default (vanilla behaviour).
 
 ### `combat.splashPotions.instantSelfHit`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Let a splash potion a player throws downwards hit that player on its first tick.
 In vanilla a thrown potion ignores its own thrower for its first 5 ticks, so a
@@ -174,7 +174,7 @@ are splashed by distance as before. Default: false (vanilla behaviour)
 
 ### `combat.splashPotions.selfHitMinPitch`
 
-`decimal` · default `60.0`
+`decimal`, default `60.0`
 
 How far down (pitch, 90 = straight down) a player must be looking for a throw to
 count as a self-pot. Every throw starts inside the thrower's own hitbox, so
@@ -184,7 +184,7 @@ Only used while instantSelfHit is on. Default: 60.0
 
 ### `combat.splashPotions.lagCompensationMaxTicks`
 
-`integer` · default `0`
+`integer`, default `0`
 
 Advance a splash potion thrown by a player by their one-way latency (half their
 ping) the moment it is spawned, as if the server had received the throw when the
@@ -197,7 +197,7 @@ Default: 0 (vanilla behaviour)
 
 ### `combat.splashPotions.sendHealthAtOnce`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Send a player splashed by a potion their new health at once. Otherwise it reaches
 them with the entity updates at the end of the tick, and as the health packet only
@@ -207,7 +207,7 @@ get the extra packet. Default: false (vanilla behaviour)
 
 ### `combat.sendHealthOnDamage`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Send a player who takes damage - a hit, an arrow, a fall - their new health at once.
 Otherwise it reaches them with the entity updates at the end of the tick, or as the
@@ -216,9 +216,25 @@ the knockback and the hurt flash, which are sent the moment the hit is handled. 
 the damaged player gets the extra packet. Default: false (vanilla behaviour)
 
 
+### `combat.relayKnockbackMovementTicks`
+
+`integer`, default `0`
+
+For this many ticks after a player receives knockback, send each position they report
+to the players who see them as soon as it is handled, instead of with the entity
+updates at the end of the tick. The attacker's client does not simulate the knockback
+of another player: it only shows the positions the server relays, so the recoil it
+sees waits for the victim's client to move and then for the end of the server tick,
+0 to 50 ms, 25 on average. This removes the second wait. The positions sent are the
+ones the victim's client reported, nothing is predicted. Most useful together with
+handlePacketsBetweenTicks, which handles those positions as they arrive. Around 20
+(one second) covers the flight and the victim's reaction. 0 turns it off.
+Default: 0 (vanilla behaviour)
+
+
 ### `combat.arrowKnockbackMultiplier`
 
-`decimal` · default `1.0`
+`decimal`, default `1.0`
 
 Multiplies the horizontal knockback an arrow deals on hit, on top of whatever
 Punch adds. 1.0 is vanilla and 0 removes arrow knockback entirely. Applies to
@@ -227,7 +243,7 @@ every arrow, including those fired by skeletons and dispensers. Default: 1.0
 
 ### `combat.randomArrowTrajectory`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 This option controls whether or not to add a bit of randomness to an arrow's trajectory.
 By default, this is true (vanilla behaviour)
@@ -235,7 +251,7 @@ By default, this is true (vanilla behaviour)
 
 ### `combat.randomArrowDamage`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 This option controls whether or not there is a chance for arrow crits to deal extra damage.
 By default, this is true (vanilla behaviour)
@@ -255,11 +271,11 @@ Defaults: lossMultiplier 1.0, maxPerHit 0 (vanilla behaviour)
 
 ### `combat.armorDurability.lossMultiplier`
 
-`decimal` · default `1.0`
+`decimal`, default `1.0`
 
 ### `combat.armorDurability.maxPerHit`
 
-`integer` · default `0`
+`integer`, default `0`
 
 ## `combat.knockback`
 
@@ -267,11 +283,11 @@ These options control velocity players receive when damaged.
 
 ### `combat.knockback.friction`
 
-`decimal` · default `2.0`
+`decimal`, default `2.0`
 
 ### `combat.knockback.frictionVertical`
 
-`decimal` · default `-1.0`
+`decimal`, default `-1.0`
 
 Friction divisor applied to the victim's vertical motion only. Any value
 <= 0 means "use friction" for all three axes, which is the vanilla shape.
@@ -280,19 +296,19 @@ Default: -1.0 (inherit friction)
 
 ### `combat.knockback.horizontal`
 
-`decimal` · default `0.4`
+`decimal`, default `0.4`
 
 ### `combat.knockback.vertical`
 
-`decimal` · default `0.4`
+`decimal`, default `0.4`
 
 ### `combat.knockback.verticalLimit`
 
-`decimal` · default `0.4000000059604645`
+`decimal`, default `0.4000000059604645`
 
 ### `combat.knockback.verticalMin`
 
-`decimal` · default `-10.0`
+`decimal`, default `-10.0`
 
 Lower clamp on the victim's vertical motion after knockback, the mirror of
 verticalLimit. The default of -10.0 is below any reachable fall speed and so
@@ -302,15 +318,15 @@ falling player gets spiked downward by a hit.
 
 ### `combat.knockback.extraHorizontal`
 
-`decimal` · default `0.5`
+`decimal`, default `0.5`
 
 ### `combat.knockback.extraVertical`
 
-`decimal` · default `0.1`
+`decimal`, default `0.1`
 
 ### `combat.knockback.wtapExtraHorizontal`
 
-`decimal` · default `0.5`
+`decimal`, default `0.5`
 
 Extra knockback applied by a sprint hit, tunable separately from the
 Knockback-enchant extra above. A hit that is both sprinting and enchanted uses
@@ -320,11 +336,11 @@ Defaults equal extraHorizontal/extraVertical, which is exactly vanilla.
 
 ### `combat.knockback.wtapExtraVertical`
 
-`decimal` · default `0.1`
+`decimal`, default `0.1`
 
 ### `combat.knockback.pointBlankUsesLookDirection`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 When attacker and victim overlap (a point-blank hit), vanilla picks a random
 knockback direction. When enabled, the victim is pushed the way the attacker is
@@ -343,83 +359,83 @@ the Punch bonus on arrows is separate and scaled by arrowKnockbackMultiplier.
 
 ### `combat.knockback.projectiles.rod.override`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Use these values instead of the base horizontal/vertical for this projectile.
 
 
 ### `combat.knockback.projectiles.rod.horizontal`
 
-`decimal` · default `0.4`
+`decimal`, default `0.4`
 
 ### `combat.knockback.projectiles.rod.vertical`
 
-`decimal` · default `0.4`
+`decimal`, default `0.4`
 
 ## `combat.knockback.projectiles.arrow`
 
 ### `combat.knockback.projectiles.arrow.override`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Use these values instead of the base horizontal/vertical for this projectile.
 
 
 ### `combat.knockback.projectiles.arrow.horizontal`
 
-`decimal` · default `0.4`
+`decimal`, default `0.4`
 
 ### `combat.knockback.projectiles.arrow.vertical`
 
-`decimal` · default `0.4`
+`decimal`, default `0.4`
 
 ## `combat.knockback.projectiles.snowball`
 
 ### `combat.knockback.projectiles.snowball.override`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Use these values instead of the base horizontal/vertical for this projectile.
 
 
 ### `combat.knockback.projectiles.snowball.horizontal`
 
-`decimal` · default `0.4`
+`decimal`, default `0.4`
 
 ### `combat.knockback.projectiles.snowball.vertical`
 
-`decimal` · default `0.4`
+`decimal`, default `0.4`
 
 ## `combat.knockback.projectiles.egg`
 
 ### `combat.knockback.projectiles.egg.override`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Use these values instead of the base horizontal/vertical for this projectile.
 
 
 ### `combat.knockback.projectiles.egg.horizontal`
 
-`decimal` · default `0.4`
+`decimal`, default `0.4`
 
 ### `combat.knockback.projectiles.egg.vertical`
 
-`decimal` · default `0.4`
+`decimal`, default `0.4`
 
 ## `combat.knockback.projectiles.pearl`
 
 ### `combat.knockback.projectiles.pearl.override`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Use these values instead of the base horizontal/vertical for this projectile.
 
 
 ### `combat.knockback.projectiles.pearl.horizontal`
 
-`decimal` · default `0.4`
+`decimal`, default `0.4`
 
 ### `combat.knockback.projectiles.pearl.vertical`
 
-`decimal` · default `0.4`
+`decimal`, default `0.4`

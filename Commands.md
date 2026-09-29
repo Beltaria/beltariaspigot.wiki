@@ -3,7 +3,7 @@
 Commands BeltariaSpigot adds on top of vanilla and Bukkit. Everything else is
 unchanged, except `/reload`, which stays registered but refuses and explains why.
 
-*Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
+*Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
 | Command | Permission | What it does |
 | --- | --- | --- |
@@ -59,6 +59,6 @@ Reloads pandaspigot.yml without restarting or reloading plugins.
 /beltariareload
 ```
 
-**Permission:** `beltaria.command.reload` · **Aliases:** `/breload`, `/kbreload`
+**Permission:** `beltaria.command.reload`, **Aliases:** `/breload`, `/kbreload`
 
 Reload pandaspigot.yml without /reload.

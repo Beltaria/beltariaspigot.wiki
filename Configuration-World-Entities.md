@@ -4,14 +4,14 @@ Entity crowding, limits and cleanup. Mob BEHAVIOUR lives under mobAi.
 
 14 options. Part of the [configuration reference](Configuration).
 
-*Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
+*Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
 Subsections: `vehicles`
 
 
 ### `entities.disableCollisions`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 When enabled, living entities no longer push each other (the per-tick collision
 scan is skipped entirely). This is a large performance win on crowded worlds but
@@ -27,7 +27,7 @@ of the options above reach them.
 
 ### `entities.vehicles.disableCollisions`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 When enabled, boats and minecarts no longer push each other and the per-tick scan
 that finds them to push is skipped entirely.
@@ -42,7 +42,7 @@ thread. Default: false (vanilla behaviour)
 
 ### `entities.vehicles.maxCollisions`
 
-`integer` · default `0`
+`integer`, default `0`
 
 Maximum number of nearby entities a moving vehicle will collide with in one
 movement step. 0 is unlimited, which is vanilla.
@@ -62,7 +62,7 @@ under max-entity-collisions, whose default is 8.
 
 ### `entities.vehicles.obeyActivationRange`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 When enabled, an unmanned boat or minecart obeys Spigot's misc-activation-range
 like anything else, instead of ticking forever wherever it is.
@@ -84,7 +84,7 @@ stop while unattended. Default: false (vanilla behaviour)
 
 ### `entities.maxCramming`
 
-`integer` · default `0`
+`integer`, default `0`
 
 Damage the mobs OVER this many sharing a block, as the maxEntityCramming game rule
 does from 1.11 onwards. 0 disables it, which is 1.8's behaviour.
@@ -119,7 +119,7 @@ Vanilla's own default is 24 if you want to mirror it. Default: 0 (1.8 behaviour)
 
 ### `entities.perChunkSaveLimit`
 
-`java.util.Map<String,Integer>` · default `—`
+`java.util.Map<String,Integer>`, default `-`
 
 Maximum number of entities of a given type saved to, and loaded from, a single
 chunk - keyed by the vanilla save name (for example "Arrow: 100"). Chunks stuffed
@@ -132,7 +132,7 @@ Empty by default (no limits).
 
 ### `entities.maxLifespanTicks`
 
-`java.util.Map<String,Integer>` · default `—`
+`java.util.Map<String,Integer>`, default `-`
 
 Maximum lifespan, in ticks, per entity type - keyed by the vanilla save name
 (for example "Arrow: 1200" removes arrows after one minute). Entities older than
@@ -142,7 +142,7 @@ long-running servers. Players are never affected. Empty by default (no limits).
 
 ### `entities.itemDespawnRateByType`
 
-`java.util.Map<String,Integer>` · default `—`
+`java.util.Map<String,Integer>`, default `-`
 
 Per-item despawn time in ticks, keyed by Bukkit material name (for example
 "ARROW: 600" despawns dropped arrows after 30 seconds). Overrides Spigot's single
@@ -153,7 +153,7 @@ dropped gear should stay long enough to be recovered. Empty by default.
 
 ### `entities.removeUnloadedProjectiles`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Remove projectiles - arrows, snowballs, eggs, thrown potions, ender pearls -
 that leave the loaded area. Such a projectile belongs to no chunk, is never
@@ -163,7 +163,7 @@ remove-unloaded.enderpearls / falling-blocks / tnt-entities. Default: false
 
 ### `entities.maxMapDecorations`
 
-`integer` · default `0`
+`integer`, default `0`
 
 Maximum number of decorations (player/frame markers) a single map may hold.
 Map icons are not always removed when the item frame holding them is destroyed,
@@ -173,11 +173,11 @@ so a map can accumulate them without bound until it is expensive to send.
 
 ### `entities.optimizeTntMovement`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 ### `entities.optimizeLiquidExplosions`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 Treat liquid as fully absorbing an explosion ray instead of tracing through it
 (TacoSpigot). Close to what water and lava's blast resistance does in vanilla anyway,
@@ -187,11 +187,11 @@ Default: true (deviates from vanilla; PandaSpigot's default)
 
 ### `entities.optimizeArmorStandMovement`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 ### `entities.armorStandCollisionLookups`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 Armor stands look for entities inside their own bounding box every tick, so that a
 rideable minecart driven into one gets pushed away. Turn this off to skip the scan;

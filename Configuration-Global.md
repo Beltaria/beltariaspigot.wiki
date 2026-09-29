@@ -4,28 +4,28 @@ Settings that apply to the whole server. These sit at the root of `pandaspigot.y
 
 Per-world settings live in the [per-world reference](Configuration-Per-World).
 
-*Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
+*Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
 ## Contents
 
-- [Top level](#top-level) — 11 options
-- [`asyncChunks`](#asyncchunks) — 6 options
-- [`asyncEntityTracker`](#asyncentitytracker) — 4 options
-- [`asyncPathfinding`](#asyncpathfinding) — 6 options
-- [`books`](#books) — 3 options
-- [`chunkPacketCache`](#chunkpacketcache) — 1 option
-- [`combat`](#combat) — 5 options
-- [`movedPlayerScan`](#movedplayerscan) — 2 options
-- [`playerOcclusion`](#playerocclusion) — 1 option
-- [`pregen`](#pregen) — 3 options
-- [`randomTick`](#randomtick) — 2 options
-- [`tickWorkers`](#tickworkers) — 1 option
-- [`watchdog`](#watchdog) — 2 options
+- [Top level](#top-level) - 11 options
+- [`asyncChunks`](#asyncchunks) - 6 options
+- [`asyncEntityTracker`](#asyncentitytracker) - 4 options
+- [`asyncPathfinding`](#asyncpathfinding) - 6 options
+- [`books`](#books) - 3 options
+- [`chunkPacketCache`](#chunkpacketcache) - 1 option
+- [`combat`](#combat) - 5 options
+- [`movedPlayerScan`](#movedplayerscan) - 2 options
+- [`playerOcclusion`](#playerocclusion) - 1 option
+- [`pregen`](#pregen) - 3 options
+- [`randomTick`](#randomtick) - 2 options
+- [`tickWorkers`](#tickworkers) - 1 option
+- [`watchdog`](#watchdog) - 2 options
 
 ## Larger sections
 
-- [`connection`](Configuration-Global-Connection) — 8 options
-- [`movement`](Configuration-Global-Movement) — 12 options
+- [`connection`](Configuration-Global-Connection) - 8 options
+- [`movement`](Configuration-Global-Movement) - 12 options
 
 ## Top level
 
@@ -34,7 +34,7 @@ Options that sit directly at the root of the file.
 
 ### `trackPluginScoreboards`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 On servers with plugins that constantly churn through scoreboards, there is a risk of
 degraded GC performance due to the number of scoreboards held on by weak references.
@@ -47,7 +47,7 @@ scoreboard as vanilla does)
 
 ### `betterSpawnProtection`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 Protect spawn from explosions, which vanilla spawn protection does not cover.
 Default: true (deviates from vanilla; PandaSpigot's default)
@@ -55,7 +55,7 @@ Default: true (deviates from vanilla; PandaSpigot's default)
 
 ### `optimizeSuffocationCheck`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Run the suffocation check every tenth tick instead of every tick (a Paper backport).
 An entity inside a block takes its first suffocation damage up to nine ticks later than
@@ -65,7 +65,7 @@ Default: false (vanilla behaviour)
 
 ### `honourTicksPerAnimalSpawns`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Make bukkit.yml's ticks-per.animal-spawns actually control how often land
 animals get a spawn pass.
@@ -93,7 +93,7 @@ Default: false (vanilla behaviour)
 
 ### `logSyncChunkLoads`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Log a stack trace whenever a chunk is loaded or generated synchronously on the
 main thread while the server is running, rate-limited to one per second.
@@ -108,7 +108,7 @@ Default: false
 
 ### `tpsCatchup`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 After a stall, run ticks back to back until the lost wall-clock time is made up.
 The tick loop paces itself by when the next tick is DUE, so falling behind simply
@@ -129,7 +129,7 @@ Default: true (the existing behaviour)
 
 ### `handlePacketsBetweenTicks`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Handle the packets players send as they arrive, instead of only at the start of the
 next tick. The server runs received packets at the start of each tick and idles for the
@@ -152,7 +152,7 @@ Default: false (vanilla behaviour)
 
 ### `asyncPlayerFileWrites`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 Write player .dat files and statistics on a background thread. The snapshot is
 still taken on the main thread - that is what keeps a save from racing the live
@@ -167,7 +167,7 @@ Default: true (deviates from vanilla)
 
 ### `playerAutoSaveRate`
 
-`integer` · default `-1`
+`integer`, default `-1`
 
 Ticks between saves of the same player. Player auto-saving is incremental (the
 Paper model): each tick, players whose last save is older than this are written a
@@ -180,7 +180,7 @@ saving. Default: -1
 
 ### `maxPlayerAutoSavePerTick`
 
-`integer` · default `-1`
+`integer`, default `-1`
 
 Most players written in one tick by the incremental saver. -1 picks automatically:
 20 when the resolved rate is 100 ticks or less, otherwise 10 (Paper's rule).
@@ -189,7 +189,7 @@ Default: -1
 
 ### `lagCompensation`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 Measure block breaking and eating/drinking against wall clock rather than against the
 tick counter, so they still take the time the client expects when the server falls
@@ -209,7 +209,7 @@ byte for byte, and starts no new threads.
 
 ### `asyncChunks.enabled`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Master switch. Applies to worlds using the standard region-file loader;
 worlds with a custom chunk loader keep the synchronous pipeline regardless.
@@ -217,7 +217,7 @@ worlds with a custom chunk loader keep the synchronous pipeline regardless.
 
 ### `asyncChunks.loadThreads`
 
-`integer` · default `-1`
+`integer`, default `-1`
 
 Size of the shared chunk load thread pool. -1 = automatic
 (half the CPU cores, at least 2, at most 6).
@@ -225,7 +225,7 @@ Size of the shared chunk load thread pool. -1 = automatic
 
 ### `asyncChunks.generation`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 Shape new terrain on dedicated generation threads (per world).
 When false - or for worlds using a plugin ChunkGenerator - generation still
@@ -234,7 +234,7 @@ runs on the main thread; loading stays asynchronous either way.
 
 ### `asyncChunks.generationThreads`
 
-`integer` · default `1`
+`integer`, default `1`
 
 Generation threads per world - the default for EVERY world, each of which builds
 its own pool; a world's chunks.generationThreads under worlds.<name> overrides it
@@ -250,7 +250,7 @@ Default: 1
 
 ### `asyncChunks.decoration`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Decorate new terrain off the main thread as well: trees, ores, lakes, dungeons,
 structures, the animal spawn pass - everything vanilla runs on the main thread
@@ -267,7 +267,7 @@ plugin demands synchronously are decorated on the main thread as before. Default
 
 ### `asyncChunks.debugChecks`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Enable internal thread-discipline assertions (main-thread checks on the
 population path). Costs a little; for tracking down plugin or fork bugs.
@@ -290,14 +290,14 @@ changing it needs a restart.
 
 ### `asyncEntityTracker.enabled`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Master switch.
 
 
 ### `asyncEntityTracker.threads`
 
-`integer` · default `-1`
+`integer`, default `-1`
 
 Worker pool size. -1 = automatic (a quarter of the CPU cores, at least 1,
 at most 4). Explicit values are clamped to 1..8.
@@ -307,7 +307,7 @@ this needs a restart. A reload that changes it is logged and otherwise ignored.
 
 ### `asyncEntityTracker.minEntitiesPerThread`
 
-`integer` · default `100`
+`integer`, default `100`
 
 Only fan out when at least this many eligible entities exist per worker;
 below that the synchronous path runs, the handoff not being worth it.
@@ -315,7 +315,7 @@ below that the synchronous path runs, the handoff not being worth it.
 
 ### `asyncEntityTracker.debugChecks`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Enable internal thread-discipline checks (join-stall logging, flush-window
 verification). Costs a little; for tracking down plugin or fork bugs.
@@ -343,14 +343,14 @@ and starts no new threads. Read once at world creation; changing it needs a rest
 
 ### `asyncPathfinding.enabled`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Master switch.
 
 
 ### `asyncPathfinding.threads`
 
-`integer` · default `-1`
+`integer`, default `-1`
 
 Worker pool size. -1 = automatic (a quarter of the CPU cores, at least 1, at
 most 4). Explicit values are clamped to 1..8. 0 is legal and means the main thread
@@ -360,7 +360,7 @@ threading when comparing behaviour.
 
 ### `asyncPathfinding.maxWaitTicks`
 
-`integer` · default `2`
+`integer`, default `2`
 
 How many ticks a mob may wait for its search before the main thread runs it
 inline. Bounds how stale an applied path can be, and stops a saturated or wedged
@@ -369,7 +369,7 @@ pool from freezing mobs rather than merely slowing them.
 
 ### `asyncPathfinding.maxPendingSearches`
 
-`integer` · default `512`
+`integer`, default `512`
 
 Maximum searches in flight at once. Above this, dispatch falls back to the
 synchronous search, so a mob surge cannot grow the queue without bound.
@@ -377,7 +377,7 @@ synchronous search, so a mob surge cannot grow the queue without bound.
 
 ### `asyncPathfinding.maxDisplacement`
 
-`decimal` · default `4.0`
+`decimal`, default `4.0`
 
 Discard a finished search if the mob has moved more than this many blocks
 since it was dispatched - the path would start somewhere the mob no longer is.
@@ -386,7 +386,7 @@ Catches teleports, portals and knockback, not ordinary walking.
 
 ### `asyncPathfinding.debugChecks`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Enable internal thread-discipline checks: assert the apply phase runs on the
 main thread and trap tile-entity access from a worker. Costs a little; for
@@ -400,7 +400,7 @@ Written books: the NBT they carry has a long exploit history.
 
 ### `books.enabled`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 Whether books can be written. Books carry arbitrary player-authored NBT that the
 server stores and hands back out, which has made them the vehicle for a long line of
@@ -417,11 +417,11 @@ Default: true (vanilla behaviour)
 
 ### `books.maxPageSize`
 
-`integer` · default `2560`
+`integer`, default `2560`
 
 ### `books.maxTotalSizeMultiplier`
 
-`decimal` · default `0.98`
+`decimal`, default `0.98`
 
 ## `chunkPacketCache`
 
@@ -449,7 +449,7 @@ thread, so a join flood moves that work onto MSPT. Default: false
 
 ### `chunkPacketCache.enabled`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Master switch.
 
@@ -461,7 +461,7 @@ Server-wide combat rules. Per-world PvP tuning lives under worlds.
 
 ### `combat.disableKnockbackEnchantment`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Stop the Knockback enchantment being obtainable. It is no longer offered by enchanting
 tables, and no longer appears in loot or villager trades, so it cannot be come by in
@@ -474,7 +474,7 @@ Default: false (vanilla behaviour)
 
 ### `combat.disablePunchEnchantment`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Stop the Punch enchantment being obtainable, the same way as knockback above: no
 enchanting table offer, no loot, no villager trade. A Punch bow that already exists
@@ -484,7 +484,7 @@ Default: false (vanilla behaviour)
 
 ### `combat.disableFishingRodPlayerCombat`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Stop a fishing rod working as a weapon against players. The bobber still hooks them,
 still costs the rod its durability and still fires PlayerFishEvent, so rod mechanics and
@@ -505,7 +505,7 @@ Default: false (vanilla behaviour)
 
 ### `combat.ignoreUseItemRightAfterDrop`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Ignore a use-item packet that raced a drop by the same player. The 1.8 client
 decides "start eating/blocking" against its own inventory before the server has
@@ -524,7 +524,7 @@ Default: false (vanilla behaviour)
 
 ### `combat.hideTrackedPlayerInfo`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Stop sending other players information about someone that a vanilla client never
 displays. The server broadcasts each player's exact health, the colour identifying
@@ -569,14 +569,14 @@ entry loop, and only the adds run on main, each re-checked there.
 
 ### `movedPlayerScan.enabled`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Master switch. Read every tick, so /breload flips it live.
 
 
 ### `movedPlayerScan.minPlayers`
 
-`integer` · default `4`
+`integer`, default `4`
 
 Fan out only when at least this many players will rescan this tick, one worker
 range per that many players (never more ranges than the pool has threads); below
@@ -597,7 +597,7 @@ No world enabled = no threads started.
 
 ### `playerOcclusion.threads`
 
-`integer` · default `1`
+`integer`, default `1`
 
 Worker threads for the ray tracing. 1 comfortably covers hundreds of visible
 player pairs; raise it only if the engine's own log line reports it falling behind.
@@ -614,7 +614,7 @@ between fills without a restart.
 
 ### `pregen.window`
 
-`integer` · default `32`
+`integer`, default `32`
 
 Max chunk requests a fill keeps in flight. Enough to keep the generation
 and loader threads fed; scaled up automatically when generationThreads > 1.
@@ -623,7 +623,7 @@ Default: 32
 
 ### `pregen.installBacklogLimit`
 
-`integer` · default `8`
+`integer`, default `8`
 
 Stop submitting new chunks while this many finished chunks await their
 main-thread install (backpressure - see the fillworld patch notes). Scaled up
@@ -632,7 +632,7 @@ automatically when generationThreads > 1. Default: 8
 
 ### `pregen.probeBudget`
 
-`integer` · default `200`
+`integer`, default `200`
 
 Max on-disk existence probes per tick when skipping already-generated
 chunks. A probe is a cached region-header read on the main thread.
@@ -655,14 +655,14 @@ same pass is not ticked in it.
 
 ### `randomTick.enabled`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Master switch. Read every tick, so /breload flips it live.
 
 
 ### `randomTick.minChunksPerThread`
 
-`integer` · default `512`
+`integer`, default `512`
 
 The pass only goes to the workers when the last tick selected at least this many
 chunks per worker it would use (one range per this many, never wider than the pool);
@@ -679,7 +679,7 @@ joined. The passes share this one width and may overlap each other on it.
 
 ### `tickWorkers.threads`
 
-`integer` · default `-1`
+`integer`, default `-1`
 
 Pool size. -1 = automatic (a quarter of the CPU cores, at least 1, at most 4).
 Explicit values are clamped to 1..8. Read once: the pool is built on first use and
@@ -693,7 +693,7 @@ Watchdog early warning, ahead of Spigot's kill timeout.
 
 ### `watchdog.earlyWarningSeconds`
 
-`integer` · default `0`
+`integer`, default `0`
 
 Seconds the main thread may be unresponsive before the watchdog starts printing
 thread dumps, without waiting for the full timeout that kills the server. A hang
@@ -705,7 +705,7 @@ Must be lower than Spigot's watchdog timeout-time to have any effect.
 
 ### `watchdog.earlyWarningIntervalSeconds`
 
-`integer` · default `5`
+`integer`, default `5`
 
 How often, in seconds, to repeat the early-warning dump while the server remains
 unresponsive. Default: 5

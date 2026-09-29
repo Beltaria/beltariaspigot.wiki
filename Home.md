@@ -10,11 +10,11 @@ backups and boot a new build on a test server before it reaches players.
 
 ## Documentation
 
-- **[Configuration reference](Configuration)** — all 183 options in `pandaspigot.yml`,
+- **[Configuration reference](Configuration)**: all 183 options in `pandaspigot.yml`,
   with defaults and descriptions
-- **[Commands](Commands)** — the 4 commands this fork adds
-- **[Javadoc](https://beltaria.github.io/beltariaspigot/beltariaspigot-api/latest/)** — the plugin API
-- **[What the API adds](https://beltaria.github.io/beltariaspigot/)** — everything this fork adds
+- **[Commands](Commands)**: the 4 commands this fork adds
+- **[Javadoc](https://beltaria.github.io/beltariaspigot/beltariaspigot-api/latest/)**: the plugin API
+- **[What the API adds](https://beltaria.github.io/beltariaspigot/)**: everything this fork adds
   on top of PandaSpigot, deep-linked into the javadoc
 
 ## Using the API in a plugin
@@ -34,4 +34,4 @@ dependencies {
 }
 ```
 
-*Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
+*Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.

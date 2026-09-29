@@ -4,12 +4,12 @@ Logins, proxies and abusive packet traffic.
 
 8 options. Part of the [configuration reference](Configuration).
 
-*Generated from the server sources — do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
+*Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
 
 ### `connection.proxyOnlineMode`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 Instructs the server how to handle player UUIDs and data when behind a proxy. Set to
 match your proxy's online-mode setting.
@@ -17,7 +17,7 @@ match your proxy's online-mode setting.
 
 ### `connection.validateUsernames`
 
-`boolean` · default `false`
+`boolean`, default `false`
 
 Reject logins whose username is not a valid Minecraft name (letters, digits,
 underscore, 1-16 chars). Protects offline/proxy servers from crafted usernames that
@@ -28,7 +28,7 @@ Default: false (vanilla behaviour)
 
 ### `connection.keepAliveTimeoutSeconds`
 
-`integer` · default `0`
+`integer`, default `0`
 
 Disconnect a player who has not answered a keep-alive packet within this many
 seconds. Without it the only backstop is netty's 30s read timeout, so a dead
@@ -39,7 +39,7 @@ legitimate players. 0 disables the check (default, vanilla behaviour).
 
 ### `connection.unwritableTimeoutSeconds`
 
-`integer` · default `30`
+`integer`, default `30`
 
 Disconnect a connection whose outbound buffer has been over netty's high-water
 mark for this many seconds - a client that keeps sending but has stopped reading.
@@ -52,7 +52,7 @@ a chunk burst in well under a second even on a slow link, so 30 is generous.
 
 ### `connection.logPlayerIpAddresses`
 
-`boolean` · default `true`
+`boolean`, default `true`
 
 Whether player IP addresses should be logged by the server. This does not impact
 the ability of plugins to log the IP addresses of players.
@@ -60,15 +60,15 @@ the ability of plugins to log the IP addresses of players.
 
 ### `connection.tabSpamIncrement`
 
-`integer` · default `10`
+`integer`, default `10`
 
 ### `connection.tabSpamLimit`
 
-`integer` · default `500`
+`integer`, default `500`
 
 ### `connection.packetLimiter`
 
-`PacketLimiterConfig` · default `—`
+`PacketLimiterConfig`, default `-`
 
 Limits incoming packets from players. See Paper's documentation for more info:
 https://docs.papermc.io/paper/reference/paper-global-configuration#packet-limiter
