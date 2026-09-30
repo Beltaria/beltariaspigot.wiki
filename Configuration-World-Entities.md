@@ -15,7 +15,7 @@ Subsections: `vehicles`
 
 When enabled, living entities no longer push each other (the per-tick collision
 scan is skipped entirely). This is a large performance win on crowded worlds but
-changes gameplay: mobs and players will overlap and entity cramming is disabled.
+changes gameplay: mobs and players will overlap.
 Default: false (vanilla behaviour)
 
 

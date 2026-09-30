@@ -58,8 +58,8 @@ Default: true (deviates from vanilla; PandaSpigot's default)
 `boolean`, default `false`
 
 Run the suffocation check every tenth tick instead of every tick (a Paper backport).
-An entity inside a block takes its first suffocation damage up to nine ticks later than
-vanilla; the damage rate after that is unchanged.
+A mob inside a block takes its first suffocation damage up to nine ticks later than
+vanilla; the damage rate after that is unchanged. Players are always checked.
 Default: false (vanilla behaviour)
 
 

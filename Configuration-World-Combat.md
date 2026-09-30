@@ -35,8 +35,10 @@ takes between 40 % and 80 % less damage from one hit to the next, 60 % on averag
 two identical fights can end differently for no reason a player can act on. With this
 on every hit takes the average - 60 % less for that set - so the protection is the same
 over any number of hits and no single hit is a lottery. Applies to players and mobs
-alike, to every kind of protection the roll covers; the armour points, Resistance and
-the specific enchantments (fire, blast, projectile) are unchanged.
+alike, and to everything the roll covers: Protection, and Fire, Blast and Projectile
+Protection and Feather Falling against their own damage. The armour points, Resistance,
+and the shorter burning and weaker explosion knockback those enchantments give are
+unchanged.
 Default: false (vanilla behaviour)
 
 
