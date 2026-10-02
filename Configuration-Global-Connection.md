@@ -39,14 +39,18 @@ legitimate players. 0 disables the check (default, vanilla behaviour).
 
 ### `connection.unwritableTimeoutSeconds`
 
-`integer`, default `30`
+`integer`, default `60`
 
 Disconnect a connection whose outbound buffer has been over netty's high-water
 mark for this many seconds - a client that keeps sending but has stopped reading.
 Nothing else bounds what such a connection makes the server hold: every chunk and
 entity packet addressed to it accumulates in memory, several megabytes a second
-for a moving player, for as long as the socket stays open. A healthy client drains
-a chunk burst in well under a second even on a slow link, so 30 is generous.
+for a moving player, for as long as the socket stays open. The clock restarts
+whenever the buffer reaches a new low, but the server cannot see a client reading
+what its own operating system has already received: a healthy client on a slow link
+shows no progress for as long as that takes. Measured on a join's chunk burst: at
+0.5 Mbit/s 15 closed it after 14 s, 60 kept it (and 0.25 Mbit/s) for the whole
+download. Keep this at 60 or more.
 0 disables the check (vanilla behaviour).
 
 

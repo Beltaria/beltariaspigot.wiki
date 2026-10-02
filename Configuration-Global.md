@@ -161,7 +161,8 @@ arrives before the bytes land is served the pending snapshot, so nothing observe
 stale file. Shutdown waits for the queue to drain.
 Turn it off to write inline on the main thread, as vanilla does, if you would rather
 pay the tick time than have saves in flight - on a stalling disk that shows up as
-'Player file IO did not drain within 60s' at shutdown.
+'Player file IO did not drain within 60s' at shutdown. Turning it off by reload takes
+effect at the next start: until then saves keep going through the thread, in order.
 Default: true (deviates from vanilla)
 
 
