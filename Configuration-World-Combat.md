@@ -2,7 +2,7 @@
 
 Everything PvP: reach, timing, knockback, sprint and projectiles.
 
-48 options. Part of the [configuration reference](Configuration).
+49 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -23,6 +23,19 @@ configured differently and after /beltariareload - so a plugin calling
 setMaximumNoDamageTicks or setNoDamageTicks afterwards keeps the last word.
 -1 keeps vanilla's 20; a player arriving from a world with another value, or still
 carrying one after a reload, gets 20 back. Default: -1 (vanilla behaviour)
+
+
+### `combat.damageOverTimeKeepsHitWindow`
+
+`boolean`, default `false`
+
+In vanilla a poison or wither tick, burning, fire, lava, a cactus, suffocation,
+drowning and starvation open the same invulnerability window as a sword hit. A hit
+landing in the next 10 ticks then deals only its damage minus that 1 and gets no
+knockback and no hurt effect: 4 hits in 10 under Poison I, 5 in 6 under Poison II.
+With this on, that damage keeps a window of its own: it hurts at exactly vanilla's
+rate, an open hit window still blocks it as in vanilla, and it never weakens a hit.
+Default: false (vanilla behaviour)
 
 
 ### `combat.deterministicProtection`
