@@ -35,7 +35,8 @@ landing in the next 10 ticks then deals only its damage minus that 1 and gets no
 knockback and no hurt effect: 4 hits in 10 under Poison I, 5 in 6 under Poison II.
 With this on, that damage keeps a window of its own: it hurts at exactly vanilla's
 rate, an open hit window still blocks it as in vanilla, and it never weakens a hit.
-Default: false (vanilla behaviour)
+It also stops resending the player's motion on every tick, which cut a knockback
+still in flight. Default: false (vanilla behaviour)
 
 
 ### `combat.deterministicProtection`
