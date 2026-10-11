@@ -9,7 +9,7 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 ## Contents
 
 - [Top level](#top-level) - 12 options
-- [`asyncChunks`](#asyncchunks) - 6 options
+- [`asyncChunks`](#asyncchunks) - 7 options
 - [`asyncEntityTracker`](#asyncentitytracker) - 4 options
 - [`asyncPathfinding`](#asyncpathfinding) - 6 options
 - [`books`](#books) - 3 options
@@ -281,6 +281,20 @@ chunks arrive, on main as off it. Requires asyncChunks.enabled, generation on a
 generation thread and chunks.useStarlight for the world; worlds without them keep
 decorating on the main thread. Chunks a plugin demands synchronously are decorated
 on the main thread as before. Default: true
+
+
+### `asyncChunks.preloadLoginChunk`
+
+`boolean`, default `false`
+
+Load a joining player's arrival chunk off the main thread before the join runs.
+PlayerJoinEvent fires before the player is added to the world, when the chunk is
+usually not loaded yet: a plugin reading the block under the player from that
+event (CoreProtect does on every join) loaded it synchronously on the main thread.
+With this on, the join waits (in the login state) until the chunk of the player's
+saved position - or the world spawn for a new player - is loaded asynchronously.
+A plugin moving the player elsewhere at PlayerSpawnLocationEvent is not predicted.
+Default: false
 
 
 ### `asyncChunks.debugChecks`
