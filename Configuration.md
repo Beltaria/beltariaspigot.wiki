@@ -8,17 +8,17 @@ working. Options default to vanilla behaviour unless the description says otherw
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
-## Global - 67 options
+## Global - 70 options
 
 - [All global settings](Configuration-Global)
-- [`connection`](Configuration-Global-Connection) - 8 options
+- [`connection`](Configuration-Global-Connection) - 9 options
 - [`movement`](Configuration-Global-Movement) - 12 options
 
-## Per-world - 118 options
+## Per-world - 120 options
 
 - [All per-world settings](Configuration-Per-World)
 - [`antiXray`](Configuration-World-Anti-Xray) - 12 options
-- [`chunks`](Configuration-World-Chunks) - 12 options
+- [`chunks`](Configuration-World-Chunks) - 14 options
 - [`combat`](Configuration-World-Combat) - 49 options
 - [`entities`](Configuration-World-Entities) - 14 options
 - [`mobAi`](Configuration-World-Mob-AI) - 12 options
@@ -33,6 +33,7 @@ Everything else ships with vanilla behaviour.
 | `trackPluginScoreboards` | Global | `false` |
 | `betterSpawnProtection` | Global | `true` |
 | `asyncPlayerFileWrites` | Global | `true` |
+| `chunkCompressionLevel` | Global | `1` |
 | `lagCompensation` | Global | `true` |
 | `connection.packetLimiter` | Global | `-` |
 | `entities.optimizeLiquidExplosions` | Per-world | `true` |

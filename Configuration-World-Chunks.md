@@ -2,7 +2,7 @@
 
 Chunk loading, saving, ticking and lighting for this world.
 
-12 options. Part of the [configuration reference](Configuration).
+14 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -36,6 +36,32 @@ plugin has to answer. The plugin is still asked, once per window; a chunk it sto
 refusing unloads at most one window late. 600 (30s) matches bukkit.yml's default
 chunk-gc period. 0 re-offers immediately.
 Default: 0 (vanilla behaviour)
+
+
+### `chunks.skipUnmodifiedUnloadSaves`
+
+`boolean`, default `false`
+
+Do not write a chunk to disk when it unloads if nothing in it changed since it
+was loaded or last written. Vanilla 1.8 rewrites every chunk it unloads; players
+flying over terrain already on disk made ~100 such saves a second, serialized on the
+main thread. Still written: any block, tile entity or light change, a chunk that has
+held entities (vanilla's own save-all rule), pending block ticks, a chunk never written
+yet, and InhabitedTime grown by inhabitedTimeSaveThreshold ticks or more; below that
+threshold the InhabitedTime growth is the one thing a skipped save leaves behind.
+Written/skipped/unmodified counts are logged every 5 minutes either way, so the log
+shows what enabling it would save. Default: false
+
+
+### `chunks.inhabitedTimeSaveThreshold`
+
+`integer`, default `1200`
+
+With skipUnmodifiedUnloadSaves: an otherwise unmodified chunk is still written once
+its InhabitedTime (local difficulty, which saturates at 3,600,000 ticks) has grown by
+this many ticks since it was loaded or written. 0 writes on any growth, which keeps
+nearly every save: InhabitedTime grows for every chunk a player watched.
+Default: 1200 (one minute)
 
 
 ### `chunks.autoSaveInterval`

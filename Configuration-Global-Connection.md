@@ -2,7 +2,7 @@
 
 Logins, proxies and abusive packet traffic.
 
-8 options. Part of the [configuration reference](Configuration).
+9 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -52,6 +52,18 @@ shows no progress for as long as that takes. Measured on a join's chunk burst: a
 0.5 Mbit/s 15 closed it after 14 s, 60 kept it (and 0.25 Mbit/s) for the whole
 download. Keep this at 60 or more.
 0 disables the check (vanilla behaviour).
+
+
+### `connection.coalesceMainThreadWrites`
+
+`boolean`, default `true`
+
+Send what the main thread writes to a player in one batch per connection: the
+packets of a tick, of each batch of packets handled between ticks, leave together with
+one flush at the end of the batch instead of one network write each. Same packets,
+same order; keep-alives, kicks, transactions, teleports, explosions and a player's own
+knockback still leave at once. Saves a thread wakeup and a send() per packet.
+false sends each packet as it is written.
 
 
 ### `connection.logPlayerIpAddresses`

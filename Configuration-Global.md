@@ -8,12 +8,12 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 
 ## Contents
 
-- [Top level](#top-level) - 11 options
+- [Top level](#top-level) - 12 options
 - [`asyncChunks`](#asyncchunks) - 6 options
 - [`asyncEntityTracker`](#asyncentitytracker) - 4 options
 - [`asyncPathfinding`](#asyncpathfinding) - 6 options
 - [`books`](#books) - 3 options
-- [`chunkPacketCache`](#chunkpacketcache) - 1 option
+- [`chunkPacketCache`](#chunkpacketcache) - 2 options
 - [`combat`](#combat) - 5 options
 - [`movedPlayerScan`](#movedplayerscan) - 2 options
 - [`playerOcclusion`](#playerocclusion) - 1 option
@@ -24,7 +24,7 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 
 ## Larger sections
 
-- [`connection`](Configuration-Global-Connection) - 8 options
+- [`connection`](Configuration-Global-Connection) - 9 options
 - [`movement`](Configuration-Global-Movement) - 12 options
 
 ## Top level
@@ -166,6 +166,18 @@ effect at the next start: until then saves keep going through the thread, in ord
 Default: true (deviates from vanilla)
 
 
+### `chunkCompressionLevel`
+
+`integer`, default `1`
+
+zlib level for chunks written to region files, 1 (fastest) to 9 (smallest); -1 is
+vanilla's 6. Any level reads back everywhere: the format is the same, only the size and
+the time differ. Measured on the production world (26,211 chunks): level 6 costs
+1.32 ms a chunk for 95.8 MB, level 1 0.31 ms for 127.7 MB (+33 %), level 2 0.42 ms for
+122.2 MB. Compression was 88 % of the File IO Thread's CPU at level 6. Takes effect
+on reload. Default: 1 (deviates from vanilla)
+
+
 ### `playerAutoSaveRate`
 
 `integer`, default `-1`
@@ -221,7 +233,9 @@ worlds with a custom chunk loader keep the synchronous pipeline regardless.
 `integer`, default `-1`
 
 Size of the shared chunk load thread pool. -1 = automatic
-(half the CPU cores, at least 2, at most 6).
+(half the CPU cores, at least 2, at most 6). Threads start on demand, so this is
+a ceiling: the pool grows only while every loader is busy. Readers of one region
+file run in parallel; beyond the disk's queue depth more loaders only wait.
 
 
 ### `asyncChunks.generation`
@@ -238,9 +252,10 @@ runs on the main thread; loading stays asynchronous either way.
 `integer`, default `1`
 
 Generation threads per world - the default for EVERY world, each of which builds
-its own pool; a world's chunks.generationThreads under worlds.<name> overrides it
-(three worlds at 8 here are 24 threads unless the nether and the end are set to 1
-there). Each thread shapes chunks on its own copy of the world's generator,
+its own pool; a world's chunks.generationThreads under worlds.<name> overrides it.
+Threads start on demand, so this is a ceiling: a world that generates nothing starts
+none, and one that generates a little starts few. Each thread shapes chunks on its
+own copy of the world's generator,
 producing byte-identical terrain regardless of the count; only structure-start
 creation serializes between them. 1 preserves the original single-thread
 behaviour; half the CPU cores is a good value for /fillworld pre-generation runs.
@@ -251,19 +266,21 @@ Default: 1
 
 ### `asyncChunks.decoration`
 
-`boolean`, default `false`
+`boolean`, default `true`
 
 Decorate new terrain off the main thread as well: trees, ores, lakes, dungeons,
 structures, the animal spawn pass - everything vanilla runs on the main thread
 once a chunk's neighbours exist. A freshly shaped chunk is held back from the
 world while one 'Beltaria Chunk Decoration' thread per world decorates it and its
 neighbours together, and is installed - with its Bukkit populators, events and
-entity spawns - only once everything that writes into it has run. Output matches
-the main-thread pass except that decoration never generates a neighbour it reaches
-into (the cascade): a feature that crosses past the chunks around its own window
-is clipped there. Requires generation on a generation thread and chunks.useStarlight
-for the world; worlds without either keep decorating on the main thread. Chunks a
-plugin demands synchronously are decorated on the main thread as before. Default: false
+entity spawns - only once everything that writes into it has run. Like the main-
+thread pass, decoration never generates a neighbour it reaches into: a write into a
+chunk that does not exist is dropped in both (none were seen in 33,000 windows).
+Where two windows' features overlap, which one lands last depends on the order the
+chunks arrive, on main as off it. Requires asyncChunks.enabled, generation on a
+generation thread and chunks.useStarlight for the world; worlds without them keep
+decorating on the main thread. Chunks a plugin demands synchronously are decorated
+on the main thread as before. Default: true
 
 
 ### `asyncChunks.debugChecks`
@@ -453,6 +470,16 @@ thread, so a join flood moves that work onto MSPT. Default: false
 `boolean`, default `false`
 
 Master switch.
+
+
+### `chunkPacketCache.maxMegabytes`
+
+`integer`, default `128`
+
+The most memory the cached chunk packets may hold, in megabytes. A frame (about
+120 KB per chunk column) is kept for later viewers of the same chunk for up to 5
+seconds; past this budget the least recently used are released early. Unbounded,
+a login wave held every chunk sent in those seconds: gigabytes at 300 players.
 
 
 ## `combat`
