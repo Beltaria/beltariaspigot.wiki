@@ -8,7 +8,7 @@ working. Options default to vanilla behaviour unless the description says otherw
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
-## Global - 71 options
+## Global - 72 options
 
 - [All global settings](Configuration-Global)
 - [`connection`](Configuration-Global-Connection) - 9 options

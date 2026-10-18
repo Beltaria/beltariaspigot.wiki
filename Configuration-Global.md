@@ -15,6 +15,7 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 - [`books`](#books) - 3 options
 - [`chunkPacketCache`](#chunkpacketcache) - 2 options
 - [`combat`](#combat) - 5 options
+- [`dynamicLore`](#dynamiclore) - 1 option
 - [`movedPlayerScan`](#movedplayerscan) - 2 options
 - [`playerOcclusion`](#playerocclusion) - 1 option
 - [`pregen`](#pregen) - 3 options
@@ -602,6 +603,23 @@ readable. Note also that a scoreboard health
 objective in belowName or the player list broadcasts health by design, through a
 different packet this does not touch - check your plugins before relying on this.
 Default: false (vanilla behaviour)
+
+
+## `dynamicLore`
+
+The lore plugins draw on items as they are sent to players (dynamic lore sections).
+
+
+### `dynamicLore.order`
+
+`java.util.List<String>`, default `-`
+
+Top to bottom: plugin names (as /plugins shows them, any case) whose lore sections go
+there, and "item" for the item's own stored lore. A plugin not listed comes after the
+listed ones; the stored lore comes first if "item" is not listed. Example:
+[BeltariaGear, item, Runes]. Read for every item sent: a /beltariareload applies it to
+the next items.
+Default: [item] (the stored lore, then every section in plugin load order)
 
 
 ## `movedPlayerScan`
