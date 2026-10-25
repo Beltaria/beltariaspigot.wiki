@@ -45,9 +45,11 @@ Default: 0 (vanilla behaviour)
 Do not write a chunk to disk when it unloads if nothing in it changed since it
 was loaded or last written. Vanilla 1.8 rewrites every chunk it unloads; players
 flying over terrain already on disk made ~100 such saves a second, serialized on the
-main thread. Still written: any block, tile entity or light change, a chunk that has
-held entities (vanilla's own save-all rule), pending block ticks, a chunk never written
-yet, and InhabitedTime grown by inhabitedTimeSaveThreshold ticks or more; below that
+main thread. Only chunks with no entity and no tile entity are ever skipped. Still
+written: any block or light change, any chunk holding an entity or a tile entity (their
+changes do not all mark the chunk: hoppers, plugins, a ridden vehicle), a biome change,
+a chunk whose last write failed or is still queued, pending block ticks, a chunk never
+written yet, and InhabitedTime grown by inhabitedTimeSaveThreshold ticks or more; below that
 threshold the InhabitedTime growth is the one thing a skipped save leaves behind.
 Written/skipped/unmodified counts are logged every 5 minutes either way, so the log
 shows what enabling it would save. Default: false

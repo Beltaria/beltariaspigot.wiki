@@ -199,7 +199,8 @@ compensation for the thrower's ping. Both off by default (vanilla behaviour).
 
 `boolean`, default `false`
 
-Let a splash potion a player throws downwards hit that player on its first tick.
+Let a self-pot (a beneficial splash potion a player throws for themselves, see
+selfHitMinPitch) hit that player on its first tick.
 In vanilla a thrown potion ignores its own thrower for its first 5 ticks, so a
 self-pot has to fall to the ground first: 2 ticks after the throw is handled, or
 about 150 ms at zero ping, and a sprinting player has already run past the spot
@@ -211,12 +212,16 @@ are splashed by distance as before. Default: false (vanilla behaviour)
 
 ### `combat.splashPotions.selfHitMinPitch`
 
-`decimal`, default `60.0`
+`decimal`, default `0.0`
 
-How far down (pitch, 90 = straight down) a player must be looking for a throw to
-count as a self-pot. Every throw starts inside the thrower's own hitbox, so
-without this a potion aimed at someone in front would splash on its thrower.
-Only used while instantSelfHit is on. Default: 60.0
+How far down (pitch, 90 = straight down, 0 = level) a player must be looking for a
+throw to count as a self-pot. The pitch does not have to tell a self-pot from a
+potion thrown at someone: a potion with a harmful effect (harming, poison,
+slowness, weakness...) never is one, and a beneficial one is not when its
+trajectory meets another player they can see before a block - a heal thrown at
+a teammate. Both fly as in vanilla.
+So a run-pot thrown ahead while sprinting splashes at once from the default.
+Only used while instantSelfHit is on. Default: 0.0
 
 
 ### `combat.splashPotions.lagCompensationMaxTicks`

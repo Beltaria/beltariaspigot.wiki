@@ -2,7 +2,7 @@
 
 Logins, proxies and abusive packet traffic.
 
-9 options. Part of the [configuration reference](Configuration).
+12 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -52,6 +52,45 @@ shows no progress for as long as that takes. Measured on a join's chunk burst: a
 0.5 Mbit/s 15 closed it after 14 s, 60 kept it (and 0.25 Mbit/s) for the whole
 download. Keep this at 60 or more.
 0 disables the check (vanilla behaviour).
+
+
+### `connection.pauseChunkSendsWhileUnwritable`
+
+`boolean`, default `false`
+
+Hold back the chunks queued for a player while their connection is over netty's
+high-water mark, and resume when it drains. A join or a teleport queues 8-17 MB of
+chunk packets; a client that stops reading made the server keep all of it in direct
+memory until unwritableTimeoutSeconds: 100 such bots filled the 1.6 GB direct-memory
+cap of a 1536M server in 7 seconds, and every connection's next allocation failed
+(players kicked with OutOfDirectMemoryError). A client that reads gets the same
+chunks in the same order, paced by its own link.
+Default: false (vanilla behaviour)
+
+
+### `connection.boundAsyncChat`
+
+`boolean`, default `false`
+
+Count a chat message against the spam limit when it arrives, and run asynchronous
+chat on a pool of asyncChatThreads threads. Spigot gives every non-command chat message
+its own thread from an unbounded pool and tests the spam limit only once the message
+has run, so a burst written at once is processed whole before the kick: 60 bots took
+the server past 4,700 chat threads, the next thread could not be created and the
+server stopped. With this on, the same +20 per message and the same limit decide, but
+at arrival. One difference: the message over the limit is dropped, where vanilla shows
+it before the kick; so is chat that arrives while the kick is on its way. A plugin that
+cancels the kick keeps the player, who chats again once under the limit.
+Default: false (vanilla behaviour)
+
+
+### `connection.asyncChatThreads`
+
+`integer`, default `16`
+
+With boundAsyncChat: the threads of the asynchronous chat pool (read once, at the
+first message; a change needs a restart). Messages beyond them wait their turn.
+Default: 16
 
 
 ### `connection.coalesceMainThreadWrites`
