@@ -2,7 +2,7 @@
 
 Everything PvP: reach, timing, knockback, sprint and projectiles.
 
-49 options. Part of the [configuration reference](Configuration).
+50 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -390,6 +390,19 @@ When attacker and victim overlap (a point-blank hit), vanilla picks a random
 knockback direction. When enabled, the victim is pushed the way the attacker is
 facing instead, so close-quarters hits stay predictable: a hit from behind
 always pushes forward. Default: false (vanilla behaviour)
+
+
+### `combat.knockback.proportionalResistance`
+
+`boolean`, default `false`
+
+How a mob's knockback resistance (generic.knockbackResistance) acts. Vanilla rolls
+the dice on every hit: at 0.5, one hit in two takes the full base knockback and the
+other none, while the sprint/Knockback-enchant extra and an arrow's Punch ignore the
+attribute entirely. When enabled, every hit on a target that is not a player takes
+all three scaled by (1 - resistance), with no dice: 0.5 is always half the push, 1.0
+never moves. Players are never affected, so PvP knockback stays exactly as configured.
+Default: false (vanilla behaviour)
 
 
 ## `combat.knockback.projectiles`
