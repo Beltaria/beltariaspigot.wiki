@@ -2,7 +2,7 @@
 
 Logins, proxies and abusive packet traffic.
 
-12 options. Part of the [configuration reference](Configuration).
+13 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -65,6 +65,22 @@ memory until unwritableTimeoutSeconds: 100 such bots filled the 1.6 GB direct-me
 cap of a 1536M server in 7 seconds, and every connection's next allocation failed
 (players kicked with OutOfDirectMemoryError). A client that reads gets the same
 chunks in the same order, paced by its own link.
+Default: false (vanilla behaviour)
+
+
+### `connection.sendArrivalChunkFirst`
+
+`boolean`, default `false`
+
+Send a joining player the chunk they stand in before their position. Vanilla sends the
+position first and the chunks on the player's next ticks; the 1.8 client starts its
+world on the position, and while the chunk under it is missing it lowers the player
+0.1 block a tick down to y=0. A player who logged out standing on bedrock is then inside
+it when the chunk lands, and the client's collision ignores a block the player is
+already in: on a single bedrock layer, measured, the client fell into the void. With
+this on, the arrival chunk is loaded before the player joins the chunk map, so it is
+queued at once, and it leaves through the usual chunk send just before the position.
+Joins only (a proxy server switch is a join here); respawns and teleports unchanged.
 Default: false (vanilla behaviour)
 
 
