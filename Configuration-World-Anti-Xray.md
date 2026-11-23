@@ -4,7 +4,7 @@ Hiding what a client cannot legitimately see - players behind walls, and the blo
 in spigot.yml's anti-xray hidden-blocks list - by ray-tracing actual sightlines off the
 main thread. The worker pool is sized globally under playerOcclusion.
 
-12 options. Part of the [configuration reference](Configuration).
+13 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -198,3 +198,14 @@ nothing waits longer to APPEAR once its round is done.
 Most candidate blocks one player's trace round will test per tick. Keeps a
 cave wall full of coal from monopolising the workers; blocks over the budget are
 simply tested on the following ticks. Default: 40
+
+
+### `antiXray.rayTraceReveal.idleRoundInterval`
+
+`integer`, default `10`
+
+When a player's round finds nothing left to trace, their next one waits up to
+this many ticks, or until their eyes move into another block. Standing still in
+a base, a player otherwise re-tests every tick the blocks already revealed around
+them. The cost: a block exposed next to a player who stands still renders as
+stone for up to this long. 1 or less: a round every turn. Default: 10
