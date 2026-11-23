@@ -2,7 +2,7 @@
 
 Entity crowding, limits and cleanup. Mob BEHAVIOUR lives under mobAi.
 
-14 options. Part of the [configuration reference](Configuration).
+15 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -17,6 +17,19 @@ When enabled, living entities no longer push each other (the per-tick collision
 scan is skipped entirely). This is a large performance win on crowded worlds but
 changes gameplay: mobs and players will overlap.
 Default: false (vanilla behaviour)
+
+
+### `entities.skipIgnoredPushSearches`
+
+`boolean`, default `false`
+
+CraftBukkit already lets a mob push other living entities only every other tick. When
+enabled, the neighbour search is skipped on the ticks those pushes are ignored, unless the
+world holds a boat, a minecart or another pushable entity that is not alive. About half
+the push searches of a crowd of mobs. The cost: Spigot's max-entity-collisions count is
+reset on those ticks as if a neighbour had been found, so in a very dense crowd a mob can
+push one neighbour more or less on a tick.
+Default: false
 
 
 ## `entities.vehicles`
