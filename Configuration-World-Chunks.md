@@ -2,7 +2,7 @@
 
 Chunk loading, saving, ticking and lighting for this world.
 
-14 options. Part of the [configuration reference](Configuration).
+15 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -207,6 +207,19 @@ which the engine already batches per populated chunk. Already-generated
 terrain is unaffected either way, since chunks keep the light saved with them.
 
 This is also the recommended engine for /fillworld pre-generation runs.
+Default: false
+
+
+### `chunks.deferLightUpdates`
+
+`boolean`, default `false`
+
+With useStarlight: the light updates of the blocks changed during scheduled block
+ticks (redstone), entity ticking and plugin tasks run once per chunk when that
+phase ends, instead of once per changed block. A row of redstone lamps switching
+together relit the same area once per lamp. Every light read (the light getters,
+chunk packets, saves, Bukkit chunk snapshots) runs what is pending first, so no
+reader sees light that is out of date.
 Default: false
 
 

@@ -14,11 +14,11 @@ working. Options default to vanilla behaviour unless the description says otherw
 - [`connection`](Configuration-Global-Connection) - 13 options
 - [`movement`](Configuration-Global-Movement) - 12 options
 
-## Per-world - 121 options
+## Per-world - 122 options
 
 - [All per-world settings](Configuration-Per-World)
 - [`antiXray`](Configuration-World-Anti-Xray) - 12 options
-- [`chunks`](Configuration-World-Chunks) - 14 options
+- [`chunks`](Configuration-World-Chunks) - 15 options
 - [`combat`](Configuration-World-Combat) - 50 options
 - [`entities`](Configuration-World-Entities) - 14 options
 - [`mobAi`](Configuration-World-Mob-AI) - 12 options
