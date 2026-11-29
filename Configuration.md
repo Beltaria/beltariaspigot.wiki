@@ -32,10 +32,4 @@ Everything else ships with vanilla behaviour.
 | --- | --- | --- |
 | `trackPluginScoreboards` | Global | `false` |
 | `betterSpawnProtection` | Global | `true` |
-| `asyncPlayerFileWrites` | Global | `true` |
-| `chunkCompressionLevel` | Global | `1` |
-| `lagCompensation` | Global | `true` |
 | `connection.packetLimiter` | Global | `-` |
-| `entities.optimizeLiquidExplosions` | Per-world | `true` |
-| `hoppers.cooldownWhenFull` | Per-world | `true` |
-| `combat.attackReachWithoutLosSquared` | Per-world | `36.0` |
