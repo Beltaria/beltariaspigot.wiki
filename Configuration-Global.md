@@ -9,6 +9,7 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 ## Contents
 
 - [Top level](#top-level) - 12 options
+- [`anvil`](#anvil) - 1 option
 - [`asyncChunks`](#asyncchunks) - 7 options
 - [`asyncEntityTracker`](#asyncentitytracker) - 4 options
 - [`asyncPathfinding`](#asyncpathfinding) - 6 options
@@ -93,6 +94,25 @@ Default: true (deviates from vanilla; PandaSpigot's default)
 ### `lagCompensation`
 
 `boolean`, default `true`
+
+## `anvil`
+
+Anvil costs.
+
+
+### `anvil.maxLevelCost`
+
+`integer`, default `39`
+
+Most levels an anvil operation costs a player not in creative, 1 to 39. Vanilla
+refuses any operation costing 40 levels or more (), and since every
+use doubles an item's prior-work penalty, a repaired or enchanted item soon can never
+be worked again. With a cap, such an operation costs the cap instead and goes
+through: repairs, merges, books and renames alike. The prior-work penalty stored on
+the item still grows as vanilla's does; only the levels shown and charged are capped.
+Creative players are not affected (they pay nothing, and vanilla never refuses them).
+A 1.8 client draws
+
 
 ## `asyncChunks`
 
