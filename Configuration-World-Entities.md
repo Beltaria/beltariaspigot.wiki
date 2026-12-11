@@ -2,7 +2,7 @@
 
 Entity crowding, limits and cleanup. Mob BEHAVIOUR lives under mobAi.
 
-15 options. Part of the [configuration reference](Configuration).
+16 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -67,6 +67,10 @@ Per-item despawn time in ticks, keyed by Bukkit material name (for example
 `integer`, default `0`
 
 ### `entities.optimizeTntMovement`
+
+`boolean`, default `false`
+
+### `entities.tntMovesInWater`
 
 `boolean`, default `false`
 
