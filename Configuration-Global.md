@@ -17,6 +17,7 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 - [`chunkPacketCache`](#chunkpacketcache) - 2 options
 - [`combat`](#combat) - 5 options
 - [`dynamicLore`](#dynamiclore) - 1 option
+- [`explosionRays`](#explosionrays) - 2 options
 - [`movedPlayerScan`](#movedplayerscan) - 2 options
 - [`playerOcclusion`](#playerocclusion) - 1 option
 - [`pregen`](#pregen) - 3 options
@@ -294,6 +295,20 @@ Top to bottom: plugin names (as /plugins shows them, any case) whose lore sectio
 there, and  for the item's own stored lore. A plugin not listed comes after the
 listed ones; the stored lore comes first if
 
+
+## `explosionRays`
+
+
+### `explosionRays.enabled`
+
+`boolean`, default `false`
+
+Master switch. With enabled=false no thread is started and every search walks on the main thread.
+
+
+### `explosionRays.threads`
+
+`integer`, default `-1`
 
 ## `movedPlayerScan`
 
