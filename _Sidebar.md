@@ -10,6 +10,7 @@
   - [Movement](Configuration-Global-Movement)
 - [Per-world](Configuration-Per-World)
   - [Anti Xray](Configuration-World-Anti-Xray)
+  - [Cannons](Configuration-World-Cannons)
   - [Chunks](Configuration-World-Chunks)
   - [Combat](Configuration-World-Combat)
   - [Entities](Configuration-World-Entities)
