@@ -1,6 +1,6 @@
 # `worlds.<world>.cannons`
 
-8 options. Part of the [configuration reference](Configuration).
+9 options. Part of the [configuration reference](Configuration).
 
 *Generated from the server sources - do not edit by hand.* Edits are overwritten on the next publish; change the `@Comment` on the field instead.
 
@@ -39,3 +39,7 @@ Raid defence (
 ### `cannons.leftShootingThreshold`
 
 `decimal`, default `80.0`
+
+### `cannons.stackCannonEntities`
+
+`boolean`, default `false`
