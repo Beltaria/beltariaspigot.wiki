@@ -8,7 +8,7 @@ Per-world settings live in the [per-world reference](Configuration-Per-World).
 
 ## Contents
 
-- [Top level](#top-level) - 13 options
+- [Top level](#top-level) - 14 options
 - [`anvil`](#anvil) - 1 option
 - [`asyncChunks`](#asyncchunks) - 7 options
 - [`asyncEntityTracker`](#asyncentitytracker) - 4 options
@@ -65,6 +65,10 @@ Default: true (deviates from vanilla; PandaSpigot's default)
 `boolean`, default `false`
 
 ### `logSyncChunkLoads`
+
+`boolean`, default `false`
+
+### `instantRespawn`
 
 `boolean`, default `false`
 
